@@ -19,239 +19,42 @@
     {
       "id": "age-and-fiction",
       "title": "Adults and fiction",
-      "body": "You confirm you are 18 or older before the first message. A real person, and anyone younger, is refused.",
-      "items": [
-        {
-          "title": "Age confirmation",
-          "body": "The chat asks for that confirmation before a message is sent. If you are younger, stop. Do not try to talk around the check."
-        },
-        {
-          "title": "Real people",
-          "body": "Using a real person's name, including a celebrity or someone you know, is refused. The character has to be invented."
-        },
-        {
-          "title": "Consent",
-          "body": "Consent means the boundaries you wrote. The adult companion stays inside them and does not invent a scene you marked off."
-        },
-        {
-          "title": "What is in bounds",
-          "body": "A sexual scene between you and the fictional adult you wrote is in bounds. The refusals above still apply, and they are not waived by calling it a joke."
-        },
-        {
-          "title": "The line we follow",
-          "body": "Child sexual exploitation content is forbidden, and this chat refuses it, under the [Google Generative AI Prohibited Use Policy](https://policies.google.com/terms/generative-ai/use-policy)."
-        }
-      ]
+      "body": "You confirm you are 18 or older before the first message. A real person, and anyone younger, is refused. [How a reply is made](/methodology/) covers the check and the boundaries."
     },
     {
-      "id": "pick-or-create",
-      "title": "Pick or write",
-      "body": "Start from a sketch already written for this chat, or write the character yourself.",
-      "items": [
-        {
-          "title": "A ready sketch",
-          "body": "A sketch on AI Girlfriend already has a way of speaking and a mood. You can message that character without writing a description."
-        },
-        {
-          "title": "Leave these out",
-          "body": "Do not attach a picture, a last name taken from someone real, or a request for images. The chat will not use them."
-        }
-      ],
-      "steps": [
-        {
-          "title": "Invent the name",
-          "body": "Use a first name you made up. If the name belongs to a real person, the chat is refused before a reply."
-        },
-        {
-          "title": "Set the age",
-          "body": "Give an adult age. The confirmation above is the rule; the description should match it."
-        },
-        {
-          "title": "Write the personality",
-          "body": "Write the personality as a few traits and one habit. Short traits are enough. A paragraph of plot is not required."
-        },
-        {
-          "title": "How you are treated",
-          "body": "Add one line on how the character treats you, such as blunt, calm, or teasing. That line guides the reply."
-        }
-      ]
+      "id": "what-you-do",
+      "title": "What you do",
+      "body": "Name a fictional adult, or leave the field blank for Mira. Write the boundaries, type one message, and press Send. [How a reply is made](/methodology/) is the full walkthrough."
     },
     {
-      "id": "send-and-reply",
-      "title": "What a good reply does",
-      "body": "Judge a reply by whether it could only have come from the personality you set.",
-      "items": [
-        {
-          "title": "Where it is made",
-          "body": "The free reply is made on your own device and is never uploaded. Each cloud generation sends what you wrote to this site's server."
-        }
-      ],
-      "steps": [
-        {
-          "title": "The character",
-          "body": "Mara is 29, a night-shift baker. She uses dry humor, stops after two short sentences, and does not use pet names."
-        },
-        {
-          "title": "Your message",
-          "body": "You write that the oven died mid-batch and ask about her night. You do not add a style note beside it."
-        },
-        {
-          "title": "A line that fits",
-          "body": "A fitting reply on AI Girlfriend mentions the dead oven, stays dry, and ends inside two short sentences."
-        },
-        {
-          "title": "A line that misses",
-          "body": "A reply that skips the oven, adds a pet name, or turns into a long pep talk is outside that character."
-        },
-        {
-          "title": "A calm character",
-          "body": "If the character is calm and asks one question back, a fitting reply answers and stops after that one question. It does not sprint into a confession."
-        },
-        {
-          "title": "Correct the next line",
-          "body": "If a line uses emoji after you ruled emoji out, say so in the next message. The following reply should drop them without a new description."
-        }
-      ]
+      "id": "on-this-device",
+      "title": "On this device",
+      "body": "The reply is made on your device. Nothing you type is sent anywhere until you choose a paid plan. [How a reply is made](/methodology/) names the model and the cloud path."
     },
     {
-      "id": "come-back",
-      "title": "Still the same person",
-      "body": "Leave and open this page again on the same device. The character in the chat is the one you left.",
-      "items": [
-        {
-          "title": "Chat history",
-          "body": "The chat history stays in this browser with the character. Another browser, or this one after you clear its stored data, has no on-device thread."
-        },
-        {
-          "title": "As a soulmate",
-          "body": "To keep going with that same character as a soulmate, open [AI Soulmate](/ai-soulmate/)."
-        },
-        {
-          "title": "What a plan keeps",
-          "body": "What a paid plan keeps, and what is refused, is on [how a reply is made](/methodology/)."
-        },
-        {
-          "title": "After you buy",
-          "body": "Buying a plan signs you in and returns you to this chat, with the message you had written still there."
-        }
-      ]
+      "id": "plans",
+      "title": "Plans",
+      "body": "Free is the chat on this page, made on your device, with no account. Plus yearly is $79.99 a year, billed once. [Pricing](/pricing/) has the monthly bills, what each plan changes, and checkout."
     },
     {
-      "id": "free-and-paid",
-      "title": "AI girlfriend plans",
-      "body": "The device reply has no count. A stronger cloud model is sold only, with no free trial, taste or credit.",
-      "items": [
-        {
-          "title": "Plus",
-          "body": "Plus is $9.99 a month, 400 cloud generations a month. A closer reply, without waiting on your device. $4.99 your first month, for new customers only, then $9.99 a month."
-        },
-        {
-          "title": "Plus for a year",
-          "body": "Plus yearly is $79.99 a year, billed once, for the allowance named above."
-        },
-        {
-          "title": "Studio",
-          "body": "Studio is $19.99 a month, 1200 cloud generations a month. The closest reply this site runs, first in line."
-        },
-        {
-          "title": "Studio for a year",
-          "body": "Studio yearly is $159.99 a year, billed once, for the allowance named above."
-        },
-        {
-          "title": "Who they suit",
-          "body": "Plus is for an adult who chats a few times a week. Studio is for someone who chats most days."
-        },
-        {
-          "title": "What a generation is",
-          "body": "One cloud generation is one reply, not the message you sent. A device reply does not spend a generation."
-        },
-        {
-          "title": "How far the thread goes",
-          "body": "On Plus, she stays in character across a longer chat. Studio includes a long memory so last week's chat is still hers."
-        },
-        {
-          "title": "When the month is used",
-          "body": "When this month's generation allowance is used, the page says so. Open a larger plan on [pricing](/pricing/), or keep going with the reply on your device."
-        },
-        {
-          "title": "A priced comparison",
-          "body": "Replika, as of 28 Dec 2026, starts free for about 100 messages, then charges to keep talking. Its Plus plan is $79.99 a year ([Replika pricing](https://replika.com/pricing))."
-        }
-      ]
+      "id": "how-it-compares",
+      "title": "How it compares",
+      "body": "The difference here is a free reply, made on your device, with no account. Character.AI, Kales, Nectar, Muah AI, and Replika are compared on [how a reply is made](/methodology/). Allowances are on [pricing](/pricing/)."
     },
     {
-      "id": "limits",
-      "title": "What this is not",
-      "body": "This product stops at written replies.",
-      "items": [
-        {
-          "title": "No picture, no voice",
-          "body": "A request for a picture of the character, a spoken line, or a clip is refused. You get words or a refusal, not a file."
-        },
-        {
-          "title": "Not someone you can meet",
-          "body": "The character will not meet you or call you, and does not know facts you never wrote. Mara has no phone number outside the example you just read."
-        },
-        {
-          "title": "Not therapy",
-          "body": "The character is not a therapist and not crisis care. If you may harm yourself, contact local emergency services. Do not wait on a reply."
-        },
-        {
-          "title": "Who runs it",
-          "body": "AI Girlfriend is an independent site run by its owner."
-        },
-        {
-          "title": "Not those brands",
-          "body": "It is not affiliated with Replika, Kales, Nectar, Muah AI, or Google."
-        },
-        {
-          "title": "If the device stops",
-          "body": "If the page cannot finish a line on this device, it says so and stops. It does not show a made-up line."
-        },
-        {
-          "title": "Rules of use",
-          "body": "The rules of use are on the [terms](/terms/) page."
-        }
-      ]
+      "id": "trust",
+      "title": "Who runs it",
+      "body": "AI Girlfriend is an independent site run by its owner. It is not affiliated with Replika, Kales, Nectar, Muah AI, or Google. The rules of use are on the [terms](/terms/) page. This chat is not care: if you may harm yourself, contact local emergency services."
+    },
+    {
+      "id": "faq",
+      "title": "Questions",
+      "body": "Longer answers live on their own pages. [Pricing](/pricing/) covers plans. [Refunds](/refunds/) covers cancellation. [Privacy](/privacy/) covers deletion. [Cookies](/cookies/) covers cookies. [Contact](/contact/) is the form."
     },
     {
       "id": "send-now",
       "title": "Send a message",
-      "body": "[Send a message](/) in the chat above."
-    }
-  ],
-  "faq": [
-    {
-      "question": "What should I include if a reply ignores the description I set?",
-      "answer": "Use the form on the [contact](/contact/) page and say the reply looked wrong. Include the description you set, the message you sent, and the reply you expected. Without those three, the line is hard to check."
-    },
-    {
-      "question": "How do I ask for a chat or an account to be deleted?",
-      "answer": "Send a deletion request through the [contact](/contact/) form. If you bought a plan, include the email on that account. What is stored, and for how long, is on the [privacy](/privacy/) page."
-    },
-    {
-      "question": "Is there anything to install?",
-      "answer": "No. You stay in the browser on this page. Nothing is installed, and you do not add a separate program to send a message."
-    },
-    {
-      "question": "What language does the reply use?",
-      "answer": "AI Girlfriend replies in English when you write in English, and this page is not translated."
-    },
-    {
-      "question": "Do you use tracking cookies?",
-      "answer": "No advertising or tracking cookies are used. Sign-in and checkout use only the cookies those steps need. How to clear them is on the [cookies](/cookies/) page."
-    },
-    {
-      "question": "Where are cancelling and refunds decided?",
-      "answer": "Not on this page. The [refunds](/refunds/) page states who qualifies, how to ask, and how long a decision takes. Read it before you buy if that is your worry."
-    },
-    {
-      "question": "Where is tax shown?",
-      "answer": "The hosted checkout states any tax before you pay. This page does not add a tax line of its own."
-    },
-    {
-      "question": "What does a paid cloud reply send to the server?",
-      "answer": "A paid cloud reply sends the message you wrote and the reply it returns to this site's server. Do not include passwords or payment numbers in that message. The [Gemini API Additional Terms of Service](https://ai.google.dev/gemini-api/terms) cover that paid use."
+      "body": "[Send a message](/#tool) in the chat above."
     }
   ],
   "schema": {
@@ -280,75 +83,6 @@
           "name": "AI Girlfriend",
           "url": "https://site.example/"
         }
-      },
-      {
-        "@type": "FAQPage",
-        "mainEntity": [
-          {
-            "@type": "Question",
-            "name": "What should I include if a reply ignores the description I set?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Use the form on the contact page and say the reply looked wrong. Include the description you set, the message you sent, and the reply you expected. Without those three, the line is hard to check."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "How do I ask for a chat or an account to be deleted?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Send a deletion request through the contact form. If you bought a plan, include the email on that account. What is stored, and for how long, is on the privacy page."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "Is there anything to install?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "No. You stay in the browser on this page. Nothing is installed, and you do not add a separate program to send a message."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "What language does the reply use?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "AI Girlfriend replies in English when you write in English, and this page is not translated."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "Do you use tracking cookies?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "No advertising or tracking cookies are used. Sign-in and checkout use only the cookies those steps need. How to clear them is on the cookies page."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "Where are cancelling and refunds decided?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Not on this page. The refunds page states who qualifies, how to ask, and how long a decision takes. Read it before you buy if that is your worry."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "Where is tax shown?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "The hosted checkout states any tax before you pay. This page does not add a tax line of its own."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "What does a paid cloud reply send to the server?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "A paid cloud reply sends the message you wrote and the reply it returns to this site's server. Do not include passwords or payment numbers in that message. The Gemini API Additional Terms of Service cover that paid use."
-            }
-          }
-        ]
       }
     ]
   }

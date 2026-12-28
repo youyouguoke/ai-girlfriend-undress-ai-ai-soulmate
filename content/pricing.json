@@ -50,7 +50,7 @@
         },
         {
           "title": "Plus yearly — same plan, yearly bill",
-          "body": "$6.67 a month, save 33%, billed $79.99 yearly."
+          "body": "$6.67 a month, billed $79.99 yearly."
         },
         {
           "title": "Studio — heavier cloud chat",
@@ -58,7 +58,7 @@
         },
         {
           "title": "Studio yearly — same plan, yearly bill",
-          "body": "$13.33 a month, save 33%, billed $159.99 yearly."
+          "body": "$13.33 a month, billed $159.99 yearly."
         }
       ]
     },
