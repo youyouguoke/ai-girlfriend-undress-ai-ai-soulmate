@@ -3,7 +3,6 @@
 import { useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { AccountArea } from "@/components/AccountArea";
 import { SiteEvents } from "@/components/SiteEvents";
 import type { SiteConfig } from "@/lib/site-config";
 import { uiStringsFor } from "@/lib/ui-strings";
@@ -35,7 +34,6 @@ export function SiteHeader({ config, currentPath }: { config: SiteConfig; curren
           ))}
         </nav>
       <div className="site-header-end">
-        <AccountArea />
         <button
           type="button"
           className="menu-button"
@@ -53,7 +51,6 @@ export function SiteHeader({ config, currentPath }: { config: SiteConfig; curren
               {item.label}
             </Link>
           ))}
-          <AccountArea layout="list" />
         </nav>
       ) : null}
     </header>
