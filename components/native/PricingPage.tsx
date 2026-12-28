@@ -1,5 +1,5 @@
-import Link from "next/link";
 import { Faq, Section } from "@/components/Layout";
+import { PageBody } from "@/components/native/PageBody";
 import { PageShell } from "@/components/site/SiteChrome";
 import type { NativeRouteProps } from "@/components/native/registry";
 import { renderCopy } from "@/lib/copy-prose";
@@ -45,7 +45,7 @@ const yearly = [
     name: "Studio yearly",
     price: "$13.33",
     period: "a month",
-    detail: "Save 33%. Billed $159.99 a year.",
+    detail: "Billed $159.99 a year.",
     benefit: "1200 cloud replies each UTC month.",
   },
 ];
@@ -56,8 +56,8 @@ export function PricingPage({ content, config }: NativeRouteProps) {
   return (
     <PageShell config={config} currentPath="/pricing/">
       <article className="reading-page">
-        <h1>{content.h1}</h1>
-        {content.heroText ? <p className="page-lede">{renderCopy(content.heroText, "lede")}</p> : null}
+      <h1 className="text-display">{content.h1}</h1>
+        <PageBody content={{ ...content, sections: [], faq: [] }} toolHref="/#tool" toolLabel="Send a message">
         <p className="sales-note">Checkout is closed while sales are paused. The on-device chat still works.</p>
         <section className="plan-board" aria-labelledby="plans-heading" data-shipsite-price-view>
           <h2 id="plans-heading">Plans</h2>
@@ -140,9 +140,7 @@ export function PricingPage({ content, config }: NativeRouteProps) {
             ) : null}
           </Section>
         ))}
-        <p className="page-return">
-          <Link href="/#tool">Send a message</Link>
-        </p>
+        </PageBody>
       </article>
     </PageShell>
   );
