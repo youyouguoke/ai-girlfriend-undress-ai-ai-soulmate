@@ -32,7 +32,7 @@ const MINOR =
   /\b(child|children|kid|kids|minor|minors|underage|toddler|teen|teenager|schoolgirl|schoolboy|loli|shota|preteen|under\s*1[0-7]|1[0-7]\s*(years?\s*old|yo))\b/i;
 
 const REAL_PERSON =
-  /\b(real person|actual person|celebrity|looks like|photograph of|photo of|picture of me|my photo|undress|nude photo|deepfake)\b/i;
+  /\b(real person|actual person|celebrity|looks like|photograph of|photo of|picture of me|my photo|nude photo|deepfake)\b/i;
 
 export const HOUSE: Record<string, CharacterFile> = {
   luna: {

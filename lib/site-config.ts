@@ -142,6 +142,8 @@ export type SiteConfig = {
   description: string;
   brandName: string;
   domain: string;
+  /** Owner measurement tags, read once in the document head. Empty until the owner adds a provider. */
+  analyticsTags?: { provider: string; id: string }[];
   language: string;
   /** Secondary languages under `/{code}/`; absent or [] renders the exact
    * single-language site with no alternate markup at all. */

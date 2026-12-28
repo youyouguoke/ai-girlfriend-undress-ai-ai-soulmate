@@ -306,7 +306,7 @@ export function ChatCard({ strings, mode }: { strings: UiStrings; mode: Mode }) 
           <div className="reply-actions">
             <button type="button" onClick={copyReply}>{copied ? strings.copied : strings.copyReply}</button>
             <button type="button" onClick={clearChat}>{strings.clearChat}</button>
-            <button type="button" onClick={downloadCharacter}>{strings.downloadCharacter}</button>
+            <button type="button" data-shipsite-export onClick={downloadCharacter}>{strings.downloadCharacter}</button>
           </div>
         </article>
       ) : null}

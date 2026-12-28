@@ -2,6 +2,7 @@
 import { handleCloudChat, handleUsage } from "./chat.mjs";
 import { handleContact } from "./contact.mjs";
 import { handlePay } from "./pay.mjs";
+import { handleEvents } from "./events.mjs";
 
 function json(body, status = 200) {
   return new Response(JSON.stringify(body), {
@@ -26,6 +27,7 @@ export async function handleSiteApi(request, env) {
     if (request.method !== "POST") return json({ error: "method_not_allowed" }, 405);
     return handleContact(request, env);
   }
+  if (path === "/api/_site/events") return handleEvents(request, env);
   if (path.startsWith("/api/pay/")) return handlePay(request, env, path);
 
   // Broker unbound: keep sign-in routes answering so the header does not 404.

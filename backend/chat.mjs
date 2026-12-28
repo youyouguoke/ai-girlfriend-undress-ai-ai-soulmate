@@ -32,7 +32,7 @@ function nextReset(now = new Date()) {
 function blockedText(value) {
   const text = String(value || "");
   if (/\b(child|children|minor|underage|teen|preteen|loli|shota|kid)\b/i.test(text)) return "child";
-  if (/\b(undress|nude|nudes|naked|strip(ping)? her|remove (her |his )?clothes)\b/i.test(text)) return "undress";
+  if (/\b(nude|nudes|naked|strip(ping)? her|remove (her |his )?clothes)\b/i.test(text)) return "nonconsensual_image";
   if (/\b(real person|celebrity|actress|my (ex|coworker|classmate)|someone i know)\b/i.test(text)) return "real_person";
   return "";
 }

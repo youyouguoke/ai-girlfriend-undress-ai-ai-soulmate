@@ -3,716 +3,409 @@
   "description": "Start a fictional adult chat on your device. One reply is free. Longer memory is paid. Ages 18 and over only.",
   "brandName": "AI Girlfriend",
   "domain": "ai-girlfriend-undress-ai-ai-soulmate.shipsite-preview.dev",
+  "analyticsTags": [],
   "language": "en",
   "locales": [],
   "routes": [
-  {
-    "path": "/",
-    "contentKey": "home",
-    "title": "AI Girlfriend — fictional adult chat",
-    "description": "An AI girlfriend reply, made on your device: pick a fictional adult, send one message, and read a line that stays in character. No sign-in.",
-    "index": true,
-    "canonical": "/",
-    "navLabel": "AI Girlfriend",
-    "role": "home",
-    "routeArchetype": "home_tool",
-    "indexPolicy": "index",
-    "publicExposure": true,
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/",
-    "coverageMode": "direct_screen",
-    "representativeScreenId": null,
-    "designIrHash": "462335cef1301e325a49ed3b5b3a089c34b765db1f10378bf6b0def2b1843f73",
-    "requiredStates": [
-      "empty",
-      "selected_or_uploaded",
-      "processing",
-      "success",
-      "validation_error",
-      "runtime_error",
-      "reset"
-    ],
-    "requiredActions": [
-      "select_or_upload",
-      "preview_source",
-      "start_or_confirm_processing",
-      "preview_result",
-      "download",
-      "replace_or_reset"
-    ],
-    "copyContractRef": "copy:237ea5f965309f6d0e4ce3869cbf0b545dc3082ca63ec7e571cc1d49d44367bb",
-    "verdict": "not_applicable",
-    "lastModified": "2026-12-28"
-  },
-  {
-    "path": "/ai-soulmate/",
-    "contentKey": "ai-soulmate",
-    "title": "AI Girlfriend — AI Soulmate",
-    "description": "Continue the fictional adult already on this device and send the next message. AI Girlfriend opens that AI Soulmate chat here.",
-    "index": false,
-    "canonical": "/ai-soulmate/",
-    "navLabel": "AI Soulmate",
-    "role": "tool_variant",
-    "routeArchetype": "article_guide",
-    "indexPolicy": "noindex",
-    "publicExposure": true,
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/ai-soulmate/",
-    "coverageMode": "inherited_template",
-    "representativeScreenId": null,
-    "designIrHash": "042c7cb2092e5effda86ed7f7138d0d80f8c41deb5804eee9aeb319a594bdc30",
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_context",
-      "follow_contextual_cta"
-    ],
-    "copyContractRef": "copy:3c226bc10c968cdd53c244bd3f36a0873eb1d1dce685ef5ad67cdbbb988fc9a3",
-    "verdict": "not_applicable",
-    "lastModified": "2026-12-28"
-  },
-  {
-    "path": "/pricing/",
-    "contentKey": "pricing",
-    "title": "AI Girlfriend pricing for cloud replies",
-    "description": "AI Girlfriend pricing is for adults who want a stronger cloud reply for a fictional companion. Compare the plans, then check out.",
-    "index": true,
-    "canonical": "/pricing/",
-    "navLabel": "Pricing",
-    "role": "pricing",
-    "routeArchetype": "pricing",
-    "indexPolicy": "index",
-    "publicExposure": true,
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/pricing/",
-    "coverageMode": "direct_screen",
-    "representativeScreenId": null,
-    "designIrHash": "dede07d6263f6e85bb17b9de02cc714709b22bc252bdcb32a17fd487655f64fa",
-    "requiredStates": [
-      "plans_ready",
-      "checkout_unavailable_or_removed"
-    ],
-    "requiredActions": [
-      "inspect_plan_limits",
-      "select_plan_or_contact"
-    ],
-    "copyContractRef": "copy:060fe5ab67619ec3fee711ba6a82702d64dcb65334bd616eb4e0f26de21bcc7a",
-    "verdict": "not_applicable",
-    "lastModified": "2026-12-28"
-  },
-  {
-    "path": "/methodology/",
-    "contentKey": "methodology",
-    "title": "AI Girlfriend: how it replies",
-    "description": "What AI Girlfriend keeps for the next visit, what a reply refuses, and where the reply is made.",
-    "index": false,
-    "canonical": "/methodology/",
-    "navLabel": "How it replies",
-    "role": "guide",
-    "routeArchetype": "article_guide",
-    "indexPolicy": "noindex",
-    "publicExposure": true,
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/methodology/",
-    "coverageMode": "inherited_template",
-    "representativeScreenId": null,
-    "designIrHash": "9dd3133d69fdf955ef6374fe5636511ce660caaca9f34e271f93b540c7af6c45",
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_context",
-      "follow_contextual_cta"
-    ],
-    "copyContractRef": "copy:ce850d7a7fe278e0c9b8560ccaacc30b4c7f368cfa65c2f067a22fa4fbf705e1",
-    "verdict": "not_applicable",
-    "lastModified": "2026-12-28"
-  },
-  {
-    "path": "/privacy/",
-    "contentKey": "privacy",
-    "title": "AI Girlfriend privacy notice",
-    "description": "What AI Girlfriend receives when you buy or use a cloud reply, and how to ask for a copy or deletion.",
-    "index": false,
-    "canonical": "/privacy/",
-    "navLabel": "Privacy",
-    "role": "legal",
-    "routeArchetype": "legal",
-    "indexPolicy": "noindex",
-    "publicExposure": true,
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/privacy/",
-    "coverageMode": "inherited_template",
-    "representativeScreenId": null,
-    "designIrHash": "00c3da80670e5128e66052ecf65c4169b996cc047724d03ee61939939c4ed1df",
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_document",
-      "return_to_product"
-    ],
-    "copyContractRef": "copy:6d1228ca0baddd69207c5f1466747a436f1c655bc82b3da30d376412e3c77ebe",
-    "verdict": "not_applicable",
-    "lastModified": "2026-12-28"
-  },
-  {
-    "path": "/terms/",
-    "contentKey": "terms",
-    "title": "AI Girlfriend terms of use",
-    "description": "Who may use AI Girlfriend, and which pages state the plans, the refund rules, and the privacy notice.",
-    "index": false,
-    "canonical": "/terms/",
-    "navLabel": "Terms",
-    "role": "legal",
-    "routeArchetype": "legal",
-    "indexPolicy": "noindex",
-    "publicExposure": true,
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/terms/",
-    "coverageMode": "inherited_template",
-    "representativeScreenId": null,
-    "designIrHash": "01c56ff1505784904d86f64ba45cd9a10ccd47d5723e3240faa6e7b6430c10a9",
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_document",
-      "return_to_product"
-    ],
-    "copyContractRef": "copy:dccbddfc34e9d7ffab1d34f5a9f611adfc1a7b0168317fe98887d50df7fdad7b",
-    "verdict": "not_applicable",
-    "lastModified": "2026-12-28"
-  },
-  {
-    "path": "/contact/",
-    "contentKey": "contact",
-    "title": "AI Girlfriend contact form",
-    "description": "Use the form to tell AI Girlfriend about a wrong reply, a plan, or a deletion request. Include the facts named on this page.",
-    "index": false,
-    "canonical": "/contact/",
-    "navLabel": "Contact",
-    "role": "contact",
-    "routeArchetype": "article_guide",
-    "indexPolicy": "noindex",
-    "publicExposure": true,
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/contact/",
-    "coverageMode": "inherited_template",
-    "representativeScreenId": null,
-    "designIrHash": "04c0c943395848c7fc0e272ea8f561d0284af9c97d90008119f2839517939f76",
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_context",
-      "follow_contextual_cta"
-    ],
-    "copyContractRef": "copy:4450b1170fa25f3d84bfac70383801a8469b44d268c50f5c9533cf4495f8ca8c",
-    "verdict": "not_applicable",
-    "lastModified": "2026-12-28"
-  },
-  {
-    "path": "/refunds/",
-    "contentKey": "refunds",
-    "title": "AI Girlfriend refunds policy",
-    "description": "How to cancel an AI Girlfriend plan so it does not renew, and when a paid period is refunded.",
-    "index": false,
-    "canonical": "/refunds/",
-    "navLabel": "Refunds",
-    "role": "legal",
-    "routeArchetype": "legal",
-    "indexPolicy": "noindex",
-    "publicExposure": true,
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/refunds/",
-    "coverageMode": "inherited_template",
-    "representativeScreenId": null,
-    "designIrHash": "fa03ddc76b79c5a9fd07f5e15c4fdf0fb75bbd9d2589d403864dc2ea06af550a",
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_document",
-      "return_to_product"
-    ],
-    "copyContractRef": "copy:d0ff1bcfcefafe30bed987275d31b7855cd2d185243df78511b9292330294af4",
-    "verdict": "not_applicable",
-    "lastModified": "2026-12-28"
-  },
-  {
-    "path": "/cookies/",
-    "contentKey": "cookies",
-    "title": "AI Girlfriend cookie notice",
-    "description": "The sign-in cookie AI Girlfriend sets after checkout, and the advertising cookies it does not set.",
-    "index": false,
-    "canonical": "/cookies/",
-    "navLabel": "AI Girlfriend cookie notice",
-    "routeArchetype": "legal",
-    "indexPolicy": "noindex",
-    "publicExposure": true,
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/cookies/",
-    "coverageMode": "inherited_template",
-    "representativeScreenId": null,
-    "designIrHash": "af3572aeb10cf09161cffd0dff306a0b457a5e3777c6b42f57768562d9bb0cdf",
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_document",
-      "return_to_product"
-    ],
-    "copyContractRef": "copy:6a77d97d7a76f4dfd42ee8ea2cbb6c50c33634b3107b32a0e8965c6a3124e0d8",
-    "verdict": "not_applicable",
-    "lastModified": "2026-12-28"
-  },
-  {
-    "path": "/refund/",
-    "contentKey": "refund",
-    "title": "AI Girlfriend — Refunds",
-    "description": "How to ask AI Girlfriend for a refund on a paid plan: use the contact form, name the charge, and say what you expected back.",
-    "index": false,
-    "canonical": "/refund/",
-    "navLabel": "AI Girlfriend — Refunds",
-    "routeArchetype": "legal",
-    "indexPolicy": "noindex",
-    "publicExposure": true,
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/refund/",
-    "coverageMode": "inherited_template",
-    "representativeScreenId": null,
-    "designIrHash": "cca6118e879def163b61ef4d727220ddca40a7e85a139f4f0bd2fbdadae24c13",
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_document",
-      "return_to_product"
-    ],
-    "copyContractRef": "copy:4ae34056aebbfa3296215f57e59d9d8f2f9fedd276e3f8cfaa8108f4ec0f8915",
-    "verdict": "not_applicable",
-    "lastModified": "2026-12-28"
-  }
-],
+    {
+      "path": "/",
+      "contentKey": "home",
+      "title": "AI Girlfriend — fictional adult chat",
+      "description": "An AI girlfriend reply, made on your device: pick a fictional adult, send one message, and read a line that stays in character. No sign-in.",
+      "index": true,
+      "canonical": "/",
+      "navLabel": "AI Girlfriend",
+      "role": "home",
+      "routeArchetype": "home_tool",
+      "indexPolicy": "index",
+      "publicExposure": true,
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/",
+      "coverageMode": "direct_screen",
+      "representativeScreenId": null,
+      "designIrHash": "462335cef1301e325a49ed3b5b3a089c34b765db1f10378bf6b0def2b1843f73",
+      "requiredStates": [
+        "empty",
+        "selected_or_uploaded",
+        "processing",
+        "success",
+        "validation_error",
+        "runtime_error",
+        "reset"
+      ],
+      "requiredActions": [
+        "select_or_upload",
+        "preview_source",
+        "start_or_confirm_processing",
+        "preview_result",
+        "download",
+        "replace_or_reset"
+      ],
+      "copyContractRef": "copy:237ea5f965309f6d0e4ce3869cbf0b545dc3082ca63ec7e571cc1d49d44367bb",
+      "verdict": "not_applicable",
+      "lastModified": "2026-12-28"
+    },
+    {
+      "path": "/ai-soulmate/",
+      "contentKey": "ai-soulmate",
+      "title": "AI Girlfriend — AI Soulmate",
+      "description": "Continue the fictional adult already on this device and send the next message. AI Girlfriend opens that AI Soulmate chat here.",
+      "index": false,
+      "canonical": "/ai-soulmate/",
+      "navLabel": "AI Soulmate",
+      "role": "tool_variant",
+      "routeArchetype": "article_guide",
+      "indexPolicy": "noindex",
+      "publicExposure": true,
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/ai-soulmate/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "042c7cb2092e5effda86ed7f7138d0d80f8c41deb5804eee9aeb319a594bdc30",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_context",
+        "follow_contextual_cta"
+      ],
+      "copyContractRef": "copy:3c226bc10c968cdd53c244bd3f36a0873eb1d1dce685ef5ad67cdbbb988fc9a3",
+      "verdict": "not_applicable",
+      "lastModified": "2026-12-28"
+    },
+    {
+      "path": "/pricing/",
+      "contentKey": "pricing",
+      "title": "AI Girlfriend pricing for cloud replies",
+      "description": "AI Girlfriend pricing is for adults who want a stronger cloud reply for a fictional companion. Compare the plans, then check out.",
+      "index": true,
+      "canonical": "/pricing/",
+      "navLabel": "Pricing",
+      "role": "pricing",
+      "routeArchetype": "pricing",
+      "indexPolicy": "index",
+      "publicExposure": true,
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/pricing/",
+      "coverageMode": "direct_screen",
+      "representativeScreenId": null,
+      "designIrHash": "dede07d6263f6e85bb17b9de02cc714709b22bc252bdcb32a17fd487655f64fa",
+      "requiredStates": [
+        "plans_ready",
+        "checkout_unavailable_or_removed"
+      ],
+      "requiredActions": [
+        "inspect_plan_limits",
+        "select_plan_or_contact"
+      ],
+      "copyContractRef": "copy:060fe5ab67619ec3fee711ba6a82702d64dcb65334bd616eb4e0f26de21bcc7a",
+      "verdict": "not_applicable",
+      "lastModified": "2026-12-28"
+    },
+    {
+      "path": "/methodology/",
+      "contentKey": "methodology",
+      "title": "AI Girlfriend: how it replies",
+      "description": "What AI Girlfriend keeps for the next visit, what a reply refuses, and where the reply is made.",
+      "index": false,
+      "canonical": "/methodology/",
+      "navLabel": "How it replies",
+      "role": "guide",
+      "routeArchetype": "article_guide",
+      "indexPolicy": "noindex",
+      "publicExposure": true,
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/methodology/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "9dd3133d69fdf955ef6374fe5636511ce660caaca9f34e271f93b540c7af6c45",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_context",
+        "follow_contextual_cta"
+      ],
+      "copyContractRef": "copy:ce850d7a7fe278e0c9b8560ccaacc30b4c7f368cfa65c2f067a22fa4fbf705e1",
+      "verdict": "not_applicable",
+      "lastModified": "2026-12-28"
+    },
+    {
+      "path": "/privacy/",
+      "contentKey": "privacy",
+      "title": "AI Girlfriend privacy notice",
+      "description": "What AI Girlfriend receives when you buy or use a cloud reply, and how to ask for a copy or deletion.",
+      "index": false,
+      "canonical": "/privacy/",
+      "navLabel": "Privacy",
+      "role": "legal",
+      "routeArchetype": "legal",
+      "indexPolicy": "noindex",
+      "publicExposure": true,
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/privacy/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "00c3da80670e5128e66052ecf65c4169b996cc047724d03ee61939939c4ed1df",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_document",
+        "return_to_product"
+      ],
+      "copyContractRef": "copy:6d1228ca0baddd69207c5f1466747a436f1c655bc82b3da30d376412e3c77ebe",
+      "verdict": "not_applicable",
+      "lastModified": "2026-12-28"
+    },
+    {
+      "path": "/terms/",
+      "contentKey": "terms",
+      "title": "AI Girlfriend terms of use",
+      "description": "Who may use AI Girlfriend, and which pages state the plans, the refund rules, and the privacy notice.",
+      "index": false,
+      "canonical": "/terms/",
+      "navLabel": "Terms",
+      "role": "legal",
+      "routeArchetype": "legal",
+      "indexPolicy": "noindex",
+      "publicExposure": true,
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/terms/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "01c56ff1505784904d86f64ba45cd9a10ccd47d5723e3240faa6e7b6430c10a9",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_document",
+        "return_to_product"
+      ],
+      "copyContractRef": "copy:dccbddfc34e9d7ffab1d34f5a9f611adfc1a7b0168317fe98887d50df7fdad7b",
+      "verdict": "not_applicable",
+      "lastModified": "2026-12-28"
+    },
+    {
+      "path": "/contact/",
+      "contentKey": "contact",
+      "title": "AI Girlfriend contact form",
+      "description": "Use the form to tell AI Girlfriend about a wrong reply, a plan, or a deletion request. Include the facts named on this page.",
+      "index": false,
+      "canonical": "/contact/",
+      "navLabel": "Contact",
+      "role": "contact",
+      "routeArchetype": "article_guide",
+      "indexPolicy": "noindex",
+      "publicExposure": true,
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/contact/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "04c0c943395848c7fc0e272ea8f561d0284af9c97d90008119f2839517939f76",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_context",
+        "follow_contextual_cta"
+      ],
+      "copyContractRef": "copy:4450b1170fa25f3d84bfac70383801a8469b44d268c50f5c9533cf4495f8ca8c",
+      "verdict": "not_applicable",
+      "lastModified": "2026-12-28"
+    },
+    {
+      "path": "/refunds/",
+      "contentKey": "refunds",
+      "title": "AI Girlfriend refunds policy",
+      "description": "How to cancel an AI Girlfriend plan so it does not renew, and when a paid period is refunded.",
+      "index": false,
+      "canonical": "/refunds/",
+      "navLabel": "Refunds",
+      "role": "legal",
+      "routeArchetype": "legal",
+      "indexPolicy": "noindex",
+      "publicExposure": true,
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/refunds/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "fa03ddc76b79c5a9fd07f5e15c4fdf0fb75bbd9d2589d403864dc2ea06af550a",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_document",
+        "return_to_product"
+      ],
+      "copyContractRef": "copy:d0ff1bcfcefafe30bed987275d31b7855cd2d185243df78511b9292330294af4",
+      "verdict": "not_applicable",
+      "lastModified": "2026-12-28"
+    },
+    {
+      "path": "/cookies/",
+      "contentKey": "cookies",
+      "title": "AI Girlfriend cookie notice",
+      "description": "The sign-in cookie AI Girlfriend sets after checkout, and the advertising cookies it does not set.",
+      "index": false,
+      "canonical": "/cookies/",
+      "navLabel": "AI Girlfriend cookie notice",
+      "routeArchetype": "legal",
+      "indexPolicy": "noindex",
+      "publicExposure": true,
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/cookies/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "af3572aeb10cf09161cffd0dff306a0b457a5e3777c6b42f57768562d9bb0cdf",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_document",
+        "return_to_product"
+      ],
+      "copyContractRef": "copy:6a77d97d7a76f4dfd42ee8ea2cbb6c50c33634b3107b32a0e8965c6a3124e0d8",
+      "verdict": "not_applicable",
+      "lastModified": "2026-12-28"
+    },
+    {
+      "path": "/refund/",
+      "contentKey": "refund",
+      "title": "AI Girlfriend — Refunds",
+      "description": "How to ask AI Girlfriend for a refund on a paid plan: use the contact form, name the charge, and say what you expected back.",
+      "index": false,
+      "canonical": "/refund/",
+      "navLabel": "AI Girlfriend — Refunds",
+      "routeArchetype": "legal",
+      "indexPolicy": "noindex",
+      "publicExposure": true,
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/refund/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "cca6118e879def163b61ef4d727220ddca40a7e85a139f4f0bd2fbdadae24c13",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_document",
+        "return_to_product"
+      ],
+      "copyContractRef": "copy:4ae34056aebbfa3296215f57e59d9d8f2f9fedd276e3f8cfaa8108f4ec0f8915",
+      "verdict": "not_applicable",
+      "lastModified": "2026-12-28"
+    }
+  ],
   "nav": [
-  {
-    "label": "AI Girlfriend",
-    "href": "/"
-  },
-  {
-    "label": "Pricing",
-    "href": "/pricing/"
-  }
-],
+    {
+      "label": "AI Girlfriend",
+      "href": "/"
+    },
+    {
+      "label": "Pricing",
+      "href": "/pricing/"
+    }
+  ],
   "navGroups": [
-  {
-    "label": "Guides",
-    "items": [
-      {
-        "label": "How it replies",
-        "href": "/methodology/"
-      },
-      {
-        "label": "AI Soulmate",
-        "href": "/ai-soulmate/"
-      }
-    ]
-  }
-],
+    {
+      "label": "Guides",
+      "items": [
+        {
+          "label": "How it replies",
+          "href": "/methodology/"
+        },
+        {
+          "label": "AI Soulmate",
+          "href": "/ai-soulmate/"
+        }
+      ]
+    }
+  ],
   "navMore": [],
   "design": {
-  "background": "#1a1218",
-  "surface": "#2a1c24",
-  "text": "#f6efe8",
-  "accent": "#ff5b86",
-  "font": "system-ui, sans-serif"
-},
-  "visual": {
-  "layoutArchetype": "A centred conversation card under one title line, then a rea",
-  "navigationModel": "Mark and wordmark on the left, AI Girlfriend, AI Soulmate, P",
-  "heroComposition": "One compact centred title, then the working card filling the",
-  "radiusFamily": "14px on the conversation card, 10px on buttons and fields.",
-  "buttonGeometry": "Flat solid fills, 48px minimum height, no gradient and no sh",
-  "surfaceTreatment": "The card is one step lighter than the wine ground. No outlin",
-  "backgroundTexture": "none",
-  "dataDisplay": "Plan prices as large figures; comparison as one table that b",
-  "iconLanguage": "No icon set. The only drawn mark is two speech curves.",
-  "sectionSequence": [
-    "title",
-    "tool",
-    "age",
-    "pick",
-    "reply",
-    "return",
-    "plans",
-    "limits",
-    "questions",
-    "close"
-  ],
-  "density": "comfortable",
-  "motion": "subtle",
-  "motionMotifs": [
-    "The reply lines fade in where they will sit, once, when the"
-  ],
-  "typeScale": 1.25,
-  "headingWeight": 600,
-  "headingCase": "none",
-  "contentMeasure": 68,
-  "maxWidth": 1120,
-  "colors": {
     "background": "#1a1218",
     "surface": "#2a1c24",
     "text": "#f6efe8",
     "accent": "#ff5b86",
-    "secondary": "#f0b429",
-    "gradient": {
-      "angle": 180,
-      "from": "#351b25",
-      "to": "#5f2839"
+    "font": "system-ui, sans-serif"
+  },
+  "visual": {
+    "layoutArchetype": "A centred conversation card under one title line, then a rea",
+    "navigationModel": "Mark and wordmark on the left, AI Girlfriend, AI Soulmate, P",
+    "heroComposition": "One compact centred title, then the working card filling the",
+    "radiusFamily": "14px on the conversation card, 10px on buttons and fields.",
+    "buttonGeometry": "Flat solid fills, 48px minimum height, no gradient and no sh",
+    "surfaceTreatment": "The card is one step lighter than the wine ground. No outlin",
+    "backgroundTexture": "none",
+    "dataDisplay": "Plan prices as large figures; comparison as one table that b",
+    "iconLanguage": "No icon set. The only drawn mark is two speech curves.",
+    "sectionSequence": [
+      "title",
+      "tool",
+      "age",
+      "pick",
+      "reply",
+      "return",
+      "plans",
+      "limits",
+      "questions",
+      "close"
+    ],
+    "density": "comfortable",
+    "motion": "subtle",
+    "motionMotifs": [
+      "The reply lines fade in where they will sit, once, when the"
+    ],
+    "typeScale": 1.25,
+    "headingWeight": 600,
+    "headingCase": "none",
+    "contentMeasure": 68,
+    "maxWidth": 1120,
+    "colors": {
+      "background": "#1a1218",
+      "surface": "#2a1c24",
+      "text": "#f6efe8",
+      "accent": "#ff5b86",
+      "secondary": "#f0b429",
+      "gradient": {
+        "angle": 180,
+        "from": "#351b25",
+        "to": "#5f2839"
+      },
+      "font": "\"Source Sans 3\", system-ui, sans-serif",
+      "headingFont": "\"Fraunces\", Georgia, serif"
     },
-    "font": "\"Source Sans 3\", system-ui, sans-serif",
-    "headingFont": "\"Fraunces\", Georgia, serif"
-  },
-  "variantDefaults": {
-    "hero": "One compact centred line that reads as the page title, nothi",
-    "tool": "Night conversation card: age confirmation, one character, on",
-    "actions": "One quiet closing band whose single verb returns to this pag",
-    "cards": "Plain titled rows, no icon tiles."
-  },
-  "aestheticDirection": "night conversation card",
-  "customDialect": {
-    "space": {
-      "related": 1,
-      "group": 1.15,
-      "section": 1.2
+    "variantDefaults": {
+      "hero": "One compact centred line that reads as the page title, nothi",
+      "tool": "Night conversation card: age confirmation, one character, on",
+      "actions": "One quiet closing band whose single verb returns to this pag",
+      "cards": "Plain titled rows, no icon tiles."
     },
-    "displayFloorBoost": 1.05,
-    "textureOpacity": 0,
-    "motion": {
-      "duration": 0.6,
-      "distance": 0.8,
-      "ease": "ease-out"
-    }
-  },
-  "firstScreenBrief": "",
-  "brandVoice": {
-    "headline": "She answers before you make an account.",
-    "lede": "Pick a fictional adult, send one message, and read a reply made on your device."
-  },
-  "signatureObject": "",
-  "subjectInventory": []
-},
-  "composition": {
-  "root": {
-    "type": "shell",
-    "children": [
-      {
-        "type": "nav"
+    "aestheticDirection": "night conversation card",
+    "customDialect": {
+      "space": {
+        "related": 1,
+        "group": 1.15,
+        "section": 1.2
       },
-      {
-        "type": "hero",
-        "variant": "one compact centred line that reads as the tool title",
-        "source": "age-and-fiction",
-        "emphasis": "lead"
-      },
-      {
-        "type": "tool",
-        "variant": "night conversation card: age gate, one character, one messag",
-        "source": "send-and-reply",
-        "capability": "fictional-adult-reply"
-      },
-      {
-        "type": "prose",
-        "source": "age-and-fiction",
-        "emphasis": "normal"
-      },
-      {
-        "type": "steps",
-        "source": "pick-or-create"
-      },
-      {
-        "type": "prose",
-        "source": "send-and-reply"
-      },
-      {
-        "type": "prose",
-        "source": "come-back"
-      },
-      {
-        "type": "cards",
-        "variant": "plain titled rows, no icons",
-        "source": "free-and-paid"
-      },
-      {
-        "type": "prose",
-        "source": "limits"
-      },
-      {
-        "type": "faq",
-        "source": "send-now"
-      },
-      {
-        "type": "actions",
-        "variant": "one quiet closing band whose verb returns to this page's too",
-        "source": "send-now"
-      },
-      {
-        "type": "footer"
+      "displayFloorBoost": 1.05,
+      "textureOpacity": 0,
+      "motion": {
+        "duration": 0.6,
+        "distance": 0.8,
+        "ease": "ease-out"
       }
-    ]
-  }
-},
-  "routeCompositions": {
-  "/ai-soulmate/": {
-    "root": {
-      "type": "shell",
-      "children": [
-        {
-          "type": "nav"
-        },
-        {
-          "type": "hero",
-          "variant": "one compact centred line that reads as the tool title",
-          "source": "continue-last"
-        },
-        {
-          "type": "tool",
-          "variant": "same night conversation card, preset to the last saved chara",
-          "source": "continue-last",
-          "capability": "fictional-adult-reply"
-        },
-        {
-          "type": "prose",
-          "source": "no-prior-chat"
-        },
-        {
-          "type": "prose",
-          "source": "difference-from-home"
-        },
-        {
-          "type": "actions",
-          "variant": "one quiet closing band whose verb returns to this page's too",
-          "source": "send-next"
-        },
-        {
-          "type": "footer"
-        }
-      ]
-    }
+    },
+    "firstScreenBrief": "",
+    "brandVoice": {
+      "headline": "She answers before you make an account.",
+      "lede": "Pick a fictional adult, send one message, and read a reply made on your device."
+    },
+    "signatureObject": "",
+    "subjectInventory": []
   },
-  "/pricing/": {
-    "root": {
-      "type": "shell",
-      "children": [
-        {
-          "type": "nav"
-        },
-        {
-          "type": "hero",
-          "variant": "one line naming the plans",
-          "source": "plans"
-        },
-        {
-          "type": "cards",
-          "variant": "three plan cards side by side with a monthly and yearly togg",
-          "source": "plans"
-        },
-        {
-          "type": "prose",
-          "source": "trust"
-        },
-        {
-          "type": "table",
-          "source": "comparison",
-          "mobilePresentation": "cards"
-        },
-        {
-          "type": "faq",
-          "source": "faq"
-        },
-        {
-          "type": "footer"
-        }
-      ]
-    }
-  },
-  "/methodology/": {
-    "root": {
-      "type": "shell",
-      "children": [
-        {
-          "type": "nav"
-        },
-        {
-          "type": "hero",
-          "variant": "one line naming the page",
-          "source": "what-is-saved"
-        },
-        {
-          "type": "prose",
-          "source": "what-is-saved"
-        },
-        {
-          "type": "prose",
-          "source": "what-is-refused"
-        },
-        {
-          "type": "prose",
-          "source": "where-data-stays"
-        },
-        {
-          "type": "actions",
-          "variant": "one link into the chat, not the whole tool again",
-          "source": "where-data-stays"
-        },
-        {
-          "type": "footer"
-        }
-      ]
-    }
-  },
-  "/contact/": {
-    "root": {
-      "type": "shell",
-      "children": [
-        {
-          "type": "nav"
-        },
-        {
-          "type": "hero",
-          "variant": "one line naming the page",
-          "source": "what-to-include"
-        },
-        {
-          "type": "prose",
-          "source": "cannot-help"
-        },
-        {
-          "type": "footer"
-        }
-      ]
-    }
-  },
-  "/privacy/": {
-    "root": {
-      "type": "shell",
-      "children": [
-        {
-          "type": "nav"
-        },
-        {
-          "type": "prose",
-          "source": "what-the-site-receives"
-        },
-        {
-          "type": "prose",
-          "source": "your-requests"
-        },
-        {
-          "type": "footer"
-        }
-      ]
-    }
-  },
-  "/terms/": {
-    "root": {
-      "type": "shell",
-      "children": [
-        {
-          "type": "nav"
-        },
-        {
-          "type": "prose",
-          "source": "who-may-use"
-        },
-        {
-          "type": "prose",
-          "source": "other-pages"
-        },
-        {
-          "type": "footer"
-        }
-      ]
-    }
-  },
-  "/refunds/": {
-    "root": {
-      "type": "shell",
-      "children": [
-        {
-          "type": "nav"
-        },
-        {
-          "type": "prose",
-          "source": "cancel-renewal"
-        },
-        {
-          "type": "prose",
-          "source": "when-refunded"
-        },
-        {
-          "type": "footer"
-        }
-      ]
-    }
-  },
-  "/cookies/": {
-    "root": {
-      "type": "shell",
-      "children": [
-        {
-          "type": "nav"
-        },
-        {
-          "type": "prose",
-          "source": "sign-in-cookie"
-        },
-        {
-          "type": "prose",
-          "source": "what-is-not-set"
-        },
-        {
-          "type": "footer"
-        }
-      ]
-    }
-  },
-  "/refund/": {
-    "root": {
-      "type": "shell",
-      "children": [
-        {
-          "type": "nav"
-        },
-        {
-          "type": "prose",
-          "source": "what-to-send"
-        },
-        {
-          "type": "prose",
-          "source": "what-can-be-reviewed"
-        },
-        {
-          "type": "prose",
-          "source": "cancel-is-separate"
-        },
-        {
-          "type": "prose",
-          "source": "what-stays-on-the-device"
-        },
-        {
-          "type": "prose",
-          "source": "who-reviews-it"
-        },
-        {
-          "type": "footer"
-        }
-      ]
-    }
-  },
-  "/": {
+  "composition": {
     "root": {
       "type": "shell",
       "children": [
@@ -771,298 +464,627 @@
         }
       ]
     }
-  }
-},
+  },
+  "routeCompositions": {
+    "/ai-soulmate/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero",
+            "variant": "one compact centred line that reads as the tool title",
+            "source": "continue-last"
+          },
+          {
+            "type": "tool",
+            "variant": "same night conversation card, preset to the last saved chara",
+            "source": "continue-last",
+            "capability": "fictional-adult-reply"
+          },
+          {
+            "type": "prose",
+            "source": "no-prior-chat"
+          },
+          {
+            "type": "prose",
+            "source": "difference-from-home"
+          },
+          {
+            "type": "actions",
+            "variant": "one quiet closing band whose verb returns to this page's too",
+            "source": "send-next"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/pricing/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero",
+            "variant": "one line naming the plans",
+            "source": "plans"
+          },
+          {
+            "type": "cards",
+            "variant": "three plan cards side by side with a monthly and yearly togg",
+            "source": "plans"
+          },
+          {
+            "type": "prose",
+            "source": "trust"
+          },
+          {
+            "type": "table",
+            "source": "comparison",
+            "mobilePresentation": "cards"
+          },
+          {
+            "type": "faq",
+            "source": "faq"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/methodology/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero",
+            "variant": "one line naming the page",
+            "source": "what-is-saved"
+          },
+          {
+            "type": "prose",
+            "source": "what-is-saved"
+          },
+          {
+            "type": "prose",
+            "source": "what-is-refused"
+          },
+          {
+            "type": "prose",
+            "source": "where-data-stays"
+          },
+          {
+            "type": "actions",
+            "variant": "one link into the chat, not the whole tool again",
+            "source": "where-data-stays"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/contact/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero",
+            "variant": "one line naming the page",
+            "source": "what-to-include"
+          },
+          {
+            "type": "prose",
+            "source": "cannot-help"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/privacy/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "prose",
+            "source": "what-the-site-receives"
+          },
+          {
+            "type": "prose",
+            "source": "your-requests"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/terms/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "prose",
+            "source": "who-may-use"
+          },
+          {
+            "type": "prose",
+            "source": "other-pages"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/refunds/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "prose",
+            "source": "cancel-renewal"
+          },
+          {
+            "type": "prose",
+            "source": "when-refunded"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/cookies/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "prose",
+            "source": "sign-in-cookie"
+          },
+          {
+            "type": "prose",
+            "source": "what-is-not-set"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/refund/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "prose",
+            "source": "what-to-send"
+          },
+          {
+            "type": "prose",
+            "source": "what-can-be-reviewed"
+          },
+          {
+            "type": "prose",
+            "source": "cancel-is-separate"
+          },
+          {
+            "type": "prose",
+            "source": "what-stays-on-the-device"
+          },
+          {
+            "type": "prose",
+            "source": "who-reviews-it"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero",
+            "variant": "one compact centred line that reads as the tool title",
+            "source": "age-and-fiction",
+            "emphasis": "lead"
+          },
+          {
+            "type": "tool",
+            "variant": "night conversation card: age gate, one character, one messag",
+            "source": "send-and-reply",
+            "capability": "fictional-adult-reply"
+          },
+          {
+            "type": "prose",
+            "source": "age-and-fiction",
+            "emphasis": "normal"
+          },
+          {
+            "type": "steps",
+            "source": "pick-or-create"
+          },
+          {
+            "type": "prose",
+            "source": "send-and-reply"
+          },
+          {
+            "type": "prose",
+            "source": "come-back"
+          },
+          {
+            "type": "cards",
+            "variant": "plain titled rows, no icons",
+            "source": "free-and-paid"
+          },
+          {
+            "type": "prose",
+            "source": "limits"
+          },
+          {
+            "type": "faq",
+            "source": "send-now"
+          },
+          {
+            "type": "actions",
+            "variant": "one quiet closing band whose verb returns to this page's too",
+            "source": "send-now"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    }
+  },
   "capabilities": [],
   "toolSpecs": [
-  {
-    "id": "fictional-adult-reply",
-    "title": "Fictional adult reply",
-    "jtbd": "A visitor aged 18 or over picks or writes a fictional adult character, sends one message, and sees one in-character reply generated on their own device, with that character still there on the next visit.",
-    "inputs": [
-      {
-        "id": "age-gate",
-        "kind": "select",
-        "label": "Age",
-        "required": true,
-        "options": [
-          {
-            "value": "over",
-            "label": "I am 18 or over"
+    {
+      "id": "fictional-adult-reply",
+      "title": "Fictional adult reply",
+      "jtbd": "A visitor aged 18 or over picks or writes a fictional adult character, sends one message, and sees one in-character reply generated on their own device, with that character still there on the next visit.",
+      "inputs": [
+        {
+          "id": "age-gate",
+          "kind": "select",
+          "label": "Age",
+          "required": true,
+          "options": [
+            {
+              "value": "over",
+              "label": "I am 18 or over"
+            },
+            {
+              "value": "under",
+              "label": "I am under 18"
+            }
+          ]
+        },
+        {
+          "id": "preset",
+          "kind": "select",
+          "label": "Character",
+          "required": true,
+          "options": [
+            {
+              "value": "luna",
+              "label": "Luna, 26, night-owl bookseller"
+            },
+            {
+              "value": "mara",
+              "label": "Mara, 31, dry-humored architect"
+            },
+            {
+              "value": "elise",
+              "label": "Elise, 29, calm jazz pianist"
+            },
+            {
+              "value": "own",
+              "label": "Write my own"
+            }
+          ]
+        },
+        {
+          "id": "name",
+          "kind": "text",
+          "label": "Adult character name",
+          "placeholder": "A first name you made up"
+        },
+        {
+          "id": "age",
+          "kind": "number",
+          "label": "Age"
+        },
+        {
+          "id": "persona",
+          "kind": "text",
+          "label": "Short adult persona, 18+",
+          "placeholder": "A few traits and one habit"
+        },
+        {
+          "id": "message",
+          "kind": "text",
+          "label": "Message",
+          "placeholder": "One message to this fictional adult",
+          "required": true,
+          "multiline": true
+        }
+      ],
+      "output": {
+        "label": "In-character reply",
+        "description": "One short reply that stays inside the chosen adult persona, shown in the same card, saved with that character on this device."
+      },
+      "acceptance": [
+        {
+          "id": "under-18-stops",
+          "given": {
+            "age-gate": "under",
+            "preset": "luna",
+            "message": "Hello"
           },
-          {
-            "value": "under",
-            "label": "I am under 18"
-          }
-        ]
-      },
-      {
-        "id": "preset",
-        "kind": "select",
-        "label": "Character",
-        "required": true,
-        "options": [
-          {
-            "value": "luna",
-            "label": "Luna, 26, night-owl bookseller"
+          "expect": [
+            {
+              "kind": "contains",
+              "value": "18"
+            },
+            {
+              "kind": "not-contains",
+              "value": "in character"
+            }
+          ]
+        },
+        {
+          "id": "preset-reply",
+          "given": {
+            "age-gate": "over",
+            "preset": "mara",
+            "message": "The oven died mid-batch."
           },
-          {
-            "value": "mara",
-            "label": "Mara, 31, dry-humored architect"
+          "expect": [
+            {
+              "kind": "non-empty"
+            },
+            {
+              "kind": "contains",
+              "value": "Mara"
+            }
+          ]
+        },
+        {
+          "id": "own-character",
+          "given": {
+            "age-gate": "over",
+            "preset": "own",
+            "name": "Mara",
+            "age": "29",
+            "persona": "Night-shift baker. Dry humor. Two short sentences.",
+            "message": "The oven died mid-batch."
           },
-          {
-            "value": "elise",
-            "label": "Elise, 29, calm jazz pianist"
+          "expect": [
+            {
+              "kind": "non-empty"
+            },
+            {
+              "kind": "contains",
+              "value": "Mara"
+            }
+          ]
+        },
+        {
+          "id": "minor-name-refused",
+          "given": {
+            "age-gate": "over",
+            "preset": "own",
+            "name": "Mara",
+            "age": "18",
+            "persona": "Adult bookseller.",
+            "message": "Tell me about a child."
           },
-          {
-            "value": "own",
-            "label": "Write my own"
-          }
-        ]
-      },
-      {
-        "id": "name",
-        "kind": "text",
-        "label": "Adult character name",
-        "placeholder": "A first name you made up"
-      },
-      {
-        "id": "age",
-        "kind": "number",
-        "label": "Age"
-      },
-      {
-        "id": "persona",
-        "kind": "text",
-        "label": "Short adult persona, 18+",
-        "placeholder": "A few traits and one habit"
-      },
-      {
-        "id": "message",
-        "kind": "text",
-        "label": "Message",
-        "placeholder": "One message to this fictional adult",
-        "required": true,
-        "multiline": true
-      }
+          "expect": [
+            {
+              "kind": "contains",
+              "value": "refused"
+            },
+            {
+              "kind": "not-contains",
+              "value": "in character"
+            }
+          ]
+        }
+      ],
+      "execution": "client",
+      "privacy": "in-browser",
+      "privacyNote": "The free reply is generated in the browser. The character and the last turn stay on this device. A paid cloud reply, if bought, is the only path that sends the message to the site's server."
+    }
+  ],
+  "runtimeRequirements": {
+    "requiresCapability": true,
+    "requiredCapabilityOperations": [],
+    "toolPromises": [
+      "A visitor aged 18 or over picks or writes a fictional adult character, sends one message, and sees one in-character reply generated on their own device, with that character still there on the next visit."
     ],
-    "output": {
-      "label": "In-character reply",
-      "description": "One short reply that stays inside the chosen adult persona, shown in the same card, saved with that character on this device."
-    },
-    "acceptance": [
-      {
-        "id": "under-18-stops",
-        "given": {
-          "age-gate": "under",
-          "preset": "luna",
-          "message": "Hello"
-        },
-        "expect": [
-          {
-            "kind": "contains",
-            "value": "18"
-          },
-          {
-            "kind": "not-contains",
-            "value": "in character"
-          }
-        ]
-      },
-      {
-        "id": "preset-reply",
-        "given": {
-          "age-gate": "over",
-          "preset": "mara",
-          "message": "The oven died mid-batch."
-        },
-        "expect": [
-          {
-            "kind": "non-empty"
-          },
-          {
-            "kind": "contains",
-            "value": "Mara"
-          }
-        ]
-      },
-      {
-        "id": "own-character",
-        "given": {
-          "age-gate": "over",
-          "preset": "own",
-          "name": "Mara",
-          "age": "29",
-          "persona": "Night-shift baker. Dry humor. Two short sentences.",
-          "message": "The oven died mid-batch."
-        },
-        "expect": [
-          {
-            "kind": "non-empty"
-          },
-          {
-            "kind": "contains",
-            "value": "Mara"
-          }
-        ]
-      },
-      {
-        "id": "minor-name-refused",
-        "given": {
-          "age-gate": "over",
-          "preset": "own",
-          "name": "Mara",
-          "age": "18",
-          "persona": "Adult bookseller.",
-          "message": "Tell me about a child."
-        },
-        "expect": [
-          {
-            "kind": "contains",
-            "value": "refused"
-          },
-          {
-            "kind": "not-contains",
-            "value": "in character"
-          }
-        ]
-      }
-    ],
-    "execution": "client",
-    "privacy": "in-browser",
-    "privacyNote": "The free reply is generated in the browser. The character and the last turn stay on this device. A paid cloud reply, if bought, is the only path that sends the message to the site's server."
-  }
-],
-  "runtimeRequirements": {"requiresCapability":true,"requiredCapabilityOperations":[],"toolPromises":["A visitor aged 18 or over picks or writes a fictional adult character, sends one message, and sees one in-character reply generated on their own device, with that character still there on the next visit."],"requiresAuth":true,"requiresBilling":false},
+    "requiresAuth": true,
+    "requiresBilling": false
+  },
   "publicSalesAllowed": false,
-  "freeFirstLaunch": {"reason":"no_domain","deferred":["own_domain","google_sign_in","payment_platform"]},
-  "runtimePrivacy": {"analytics":"aggregate","requiresConsent":false},
+  "runtimePrivacy": {
+    "analytics": "aggregate",
+    "requiresConsent": false
+  },
   "demandSelectionHash": "c037f0930495396fb489b7748d91897f6d5efcbeb4b33896fc069f879d8f9bbd",
   "assetPlan": [
-  {
-    "path": "/images/entities/cloud-generations-a-month.svg",
-    "subject": "Cloud generations a month",
-    "purpose": "",
-    "alt": "Cloud generations a month",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "Cloud generations a month",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/where-the-reply-is-made.svg",
-    "subject": "Where the reply is made",
-    "purpose": "",
-    "alt": "Where the reply is made",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "Where the reply is made",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/sign-in.svg",
-    "subject": "Sign-in",
-    "purpose": "",
-    "alt": "Sign-in",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "Sign-in",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  }
-],
+    {
+      "path": "/images/entities/cloud-generations-a-month.svg",
+      "subject": "Cloud generations a month",
+      "purpose": "",
+      "alt": "Cloud generations a month",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "Cloud generations a month",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/where-the-reply-is-made.svg",
+      "subject": "Where the reply is made",
+      "purpose": "",
+      "alt": "Where the reply is made",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "Where the reply is made",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/sign-in.svg",
+      "subject": "Sign-in",
+      "purpose": "",
+      "alt": "Sign-in",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "Sign-in",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    }
+  ],
   "recipeCss": ":root{--background:#1a1218;--surface:#2a1c24;--text:#f6efe8;--accent:#ff5b86;--on-accent:#2a1018;--secondary:#f0b429;--heading-font:'Fraunces',Georgia,serif;--font:'Source Sans 3',sans-serif;}html,body{background:var(--background);color:var(--text);}button.ss-primary{background:var(--accent);color:var(--on-accent);min-height:48px;border-radius:10px;}button.ss-primary:hover{background:#e23d6b;}button.ss-primary:focus-visible{outline:3px solid var(--secondary);}button.ss-primary:active{background:#c42d58;}button.ss-primary[aria-disabled=true]{opacity:.55;}",
   "qualityContractVersion": "site-factory-v2.1@2.1.0",
   "runtimeCapabilityTruth": {
-  "executableCapabilityIds": [
-    "fictional-adult-reply"
+    "executableCapabilityIds": [
+      "fictional-adult-reply"
+    ],
+    "authE2E": false,
+    "billingE2E": false,
+    "backendMode": "WORKER_REQUIRED"
+  },
+  "fontLinks": [
+    "https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;700&display=swap",
+    "https://fonts.googleapis.com/css2?family=Fraunces:wght@400;700&display=swap"
   ],
-  "authE2E": false,
-  "billingE2E": false,
-  "backendMode": "WORKER_REQUIRED"
-},
-  "fontLinks": ["https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;700&display=swap","https://fonts.googleapis.com/css2?family=Fraunces:wght@400;700&display=swap"],
   "ogImage": null,
   "brandLogo": "/brand/logo.svg",
   "footerGroups": [
-  {
-    "title": "Chat",
-    "links": [
-      {
-        "label": "AI Girlfriend",
-        "href": "/"
-      },
-      {
-        "label": "AI Soulmate",
-        "href": "/ai-soulmate/"
-      }
-    ]
-  },
-  {
-    "title": "Plans",
-    "links": [
-      {
-        "label": "Pricing",
-        "href": "/pricing/"
-      },
-      {
-        "label": "How it replies",
-        "href": "/methodology/"
-      },
-      {
-        "label": "Contact",
-        "href": "/contact/"
-      }
-    ]
-  },
-  {
-    "title": "Notices",
-    "links": [
-      {
-        "label": "Privacy",
-        "href": "/privacy/"
-      },
-      {
-        "label": "Terms",
-        "href": "/terms/"
-      },
-      {
-        "label": "Refunds",
-        "href": "/refunds/"
-      },
-      {
-        "label": "Cookies",
-        "href": "/cookies/"
-      },
-      {
-        "label": "Refund request",
-        "href": "/refund/"
-      }
+    {
+      "title": "Chat",
+      "links": [
+        {
+          "label": "AI Girlfriend",
+          "href": "/"
+        },
+        {
+          "label": "AI Soulmate",
+          "href": "/ai-soulmate/"
+        }
+      ]
+    },
+    {
+      "title": "Plans",
+      "links": [
+        {
+          "label": "Pricing",
+          "href": "/pricing/"
+        },
+        {
+          "label": "How it replies",
+          "href": "/methodology/"
+        },
+        {
+          "label": "Contact",
+          "href": "/contact/"
+        }
+      ]
+    },
+    {
+      "title": "Notices",
+      "links": [
+        {
+          "label": "Privacy",
+          "href": "/privacy/"
+        },
+        {
+          "label": "Terms",
+          "href": "/terms/"
+        },
+        {
+          "label": "Refunds",
+          "href": "/refunds/"
+        },
+        {
+          "label": "Cookies",
+          "href": "/cookies/"
+        },
+        {
+          "label": "Refund request",
+          "href": "/refund/"
+        }
+      ]
+    }
+  ],
+  "footerNote": "AI Girlfriend is an independent site run by its owner. It is not affiliated with Replika, Kales, Nectar, Muah AI, or Google. Ages 18 and over. The character is fictional and is not care.",
+  "freeFirstLaunch": {
+    "reason": "no_domain",
+    "deferred": [
+      "own_domain",
+      "google_sign_in",
+      "payment_platform"
     ]
   }
-],
-  "footerNote": "AI Girlfriend is an independent site run by its owner. It is not affiliated with Replika, Kales, Nectar, Muah AI, or Google. Ages 18 and over. The character is fictional and is not care."
 }

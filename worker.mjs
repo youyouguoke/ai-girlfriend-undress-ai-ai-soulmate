@@ -1,6 +1,9 @@
 import { handleShipsiteAuth } from "./lib/shipsite-auth.mjs";
 import { handleSiteApi } from "./backend/routes.mjs";
 
+// First-party events: POST /api/_site/events stores page_view, task_start,
+// task_complete and export. Server-only names stay in recordServerEvent.
+
 // CSP script-src (CSP_SCRIPT_SRC wrangler var):
 //   unset / anything else -> no script-src of either kind (the default). The
 //                            enforced header still carries base-uri,

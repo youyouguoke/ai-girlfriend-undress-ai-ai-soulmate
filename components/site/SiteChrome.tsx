@@ -21,6 +21,7 @@ export function SiteHeader({ config, currentPath }: { config: SiteConfig; curren
 
   return (
     <header className="site-header">
+      <SiteEvents />
       <a className="skip-link" href="#content">{strings.skip}</a>
       <Link href="/" className="site-brand" aria-label={config.brandName}>
         {config.brandLogo ? <img className="brand-logo" src={config.brandLogo} alt="" width={28} height={28} /> : null}
@@ -61,7 +62,6 @@ export function SiteFooter({ config }: { config: SiteConfig }) {
   const strings = uiStringsFor(config.language);
   return (
     <footer className="site-footer">
-      <SiteEvents />
       <div className="footer-groups">
         {(config.footerGroups ?? []).map((group) => (
           <nav key={group.title} aria-label={group.title}>
