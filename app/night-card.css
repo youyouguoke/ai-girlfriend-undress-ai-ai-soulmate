@@ -519,6 +519,18 @@ body {
   line-height: 1.55;
 }
 
+/* Comparison cells stay a readable column; the scroll box holds the rest. */
+.page-body .ss-scroll > table {
+  inline-size: max-content;
+  min-inline-size: 100%;
+}
+
+.page-body .ss-scroll th,
+.page-body .ss-scroll td {
+  min-inline-size: 8.5rem;
+  white-space: normal;
+}
+
 .site-footer {
   padding: 28px 16px 40px;
   background: #140e13;
@@ -719,4 +731,17 @@ main details:not([class], .ss-tool details) {
   background: var(--surface);
   border-radius: 14px;
   padding: 4px 14px;
+}
+
+/* Comparison cells stay wide enough to read on a phone. The kit table is
+   100% of the scroll box, so a long cell wraps into a narrow column. */
+.page-body .ss-scroll > table {
+  inline-size: max-content;
+  min-inline-size: 100%;
+}
+
+.page-body .ss-scroll th,
+.page-body .ss-scroll td {
+  min-inline-size: 8.5rem;
+  white-space: normal;
 }
