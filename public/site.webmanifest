@@ -1,0 +1,16 @@
+{
+  "name": "AI Girlfriend",
+  "short_name": "AI Girlfriend",
+  "description": "Start a fictional adult chat on your device. One reply is free. Longer memory is paid. Ages 18 and over only.",
+  "start_url": "/",
+  "display": "browser",
+  "background_color": "#1a1218",
+  "theme_color": "#1a1218",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "type": "image/svg+xml",
+      "sizes": "any"
+    }
+  ]
+}

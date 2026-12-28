@@ -1,0 +1,254 @@
+{
+  "title": "AI Girlfriend pricing for cloud replies",
+  "description": "AI Girlfriend pricing is for adults who want a stronger cloud reply for a fictional companion. Compare the plans, then check out.",
+  "h1": "AI Girlfriend pricing",
+  "heroText": "These plans are for an adult who wants cloud replies for a fictional companion. The chat itself is on [AI Girlfriend chat](/).",
+  "ctas": [
+    {
+      "label": "Chat for free",
+      "href": "/",
+      "primary": false
+    },
+    {
+      "label": "Start Plus",
+      "href": "/pricing/",
+      "primary": true,
+      "action": "checkout",
+      "product": "plus",
+      "provider": "stripe"
+    },
+    {
+      "label": "Start Plus yearly",
+      "href": "/pricing/",
+      "primary": false,
+      "action": "checkout",
+      "product": "plus-yearly",
+      "provider": "stripe"
+    },
+    {
+      "label": "Start Studio",
+      "href": "/pricing/",
+      "primary": false,
+      "action": "checkout",
+      "product": "studio",
+      "provider": "stripe"
+    },
+    {
+      "label": "Start Studio yearly",
+      "href": "/pricing/",
+      "primary": false,
+      "action": "checkout",
+      "product": "studio-yearly",
+      "provider": "stripe"
+    }
+  ],
+  "sections": [
+    {
+      "id": "plans",
+      "title": "Plans",
+      "body": "Choose Monthly or Yearly; Monthly is selected first, and Yearly replaces each card with that plan's yearly price.",
+      "items": [
+        {
+          "title": "Free",
+          "body": "$0. Chat before you pay."
+        },
+        {
+          "title": "Plus — regular cloud chat",
+          "body": "$4.99 your first month, for new customers only, then $9.99 a month."
+        },
+        {
+          "title": "Plus yearly — same plan, yearly bill",
+          "body": "$6.67 a month, save 33%, billed $79.99 yearly."
+        },
+        {
+          "title": "Studio — heavier cloud chat",
+          "body": "$19.99 a month."
+        },
+        {
+          "title": "Studio yearly — same plan, yearly bill",
+          "body": "$13.33 a month, save 33%, billed $159.99 yearly."
+        }
+      ]
+    },
+    {
+      "id": "trust",
+      "title": "Payment",
+      "body": "You pay by card at checkout."
+    },
+    {
+      "id": "comparison",
+      "title": "What is different",
+      "body": "Only paid plans can send a reply from the stronger cloud model; [how it replies](/methodology/) covers where that reply is made.",
+      "table": {
+        "caption": "What changes if you pay",
+        "columns": [
+          "Free",
+          "Plus",
+          "Studio"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Cloud generations a month",
+              "None",
+              "400"
+            ]
+          },
+          {
+            "cells": [
+              "Where the reply is made",
+              "On your device",
+              "Sent to the site's server"
+            ]
+          },
+          {
+            "cells": [
+              "Sign-in",
+              "Not required",
+              "Comes with checkout"
+            ]
+          }
+        ],
+        "lastCheckedAt": "2026-12-28"
+      }
+    },
+    {
+      "id": "faq",
+      "title": "Billing questions",
+      "body": "Renewal, cancellation, a used-up month, and switching are answered below."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Does a plan renew by itself?",
+      "answer": "Yes. A monthly plan renews each month and a yearly plan renews each year, at the price printed on its card, until you cancel."
+    },
+    {
+      "question": "How do I cancel?",
+      "answer": "Cancel in the account created at checkout. Cancellation stops the next charge, and the period already paid still runs to its end. If that account will not open, use the [contact form](/contact/) and include the plan name and the charge date."
+    },
+    {
+      "question": "When is a charge refunded?",
+      "answer": "You get that charge back only when the cloud generations for the paid period were never delivered. A period you used is not refunded. What to send is on [Refunds](/refunds/)."
+    },
+    {
+      "question": "What if this month's cloud generations are used up?",
+      "answer": "The chat says the allowance is used and does not show a made-up reply. Keep using the free chat, or check out the heavier plan on this page."
+    },
+    {
+      "question": "Can I switch plans?",
+      "answer": "Switching means checking out the other plan. If a charge is already active, write through the [contact form](/contact/) before you pay a second time."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "AI Girlfriend chat",
+            "item": "https://site.example/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Pricing",
+            "item": "https://site.example/pricing/"
+          }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Does a plan renew by itself?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. A monthly plan renews each month and a yearly plan renews each year, at the price printed on its card, until you cancel."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How do I cancel?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Cancel in the account created at checkout. Cancellation stops the next charge, and the period already paid still runs to its end. If that account will not open, use the contact form and include the plan name and the charge date."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "When is a charge refunded?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "You get that charge back only when the cloud generations for the paid period were never delivered. A period you used is not refunded. What to send is on the refunds page."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What if this month's cloud generations are used up?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "The chat says the allowance is used and does not show a made-up reply. Keep using the free chat, or check out the heavier plan on this page."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I switch plans?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Switching means checking out the other plan. If a charge is already active, write through the contact form before you pay a second time."
+            }
+          }
+        ]
+      },
+      {
+        "@type": "SoftwareApplication",
+        "name": "AI Girlfriend",
+        "applicationCategory": "LifestyleApplication",
+        "operatingSystem": "Web",
+        "isAccessibleForFree": true,
+        "offers": [
+          {
+            "@type": "Offer",
+            "name": "Free",
+            "price": "0",
+            "priceCurrency": "USD",
+            "url": "https://site.example/pricing/"
+          },
+          {
+            "@type": "Offer",
+            "name": "Plus",
+            "price": "9.99",
+            "priceCurrency": "USD",
+            "url": "https://site.example/pricing/"
+          },
+          {
+            "@type": "Offer",
+            "name": "Plus yearly",
+            "price": "79.99",
+            "priceCurrency": "USD",
+            "url": "https://site.example/pricing/"
+          },
+          {
+            "@type": "Offer",
+            "name": "Studio",
+            "price": "19.99",
+            "priceCurrency": "USD",
+            "url": "https://site.example/pricing/"
+          },
+          {
+            "@type": "Offer",
+            "name": "Studio yearly",
+            "price": "159.99",
+            "priceCurrency": "USD",
+            "url": "https://site.example/pricing/"
+          }
+        ]
+      }
+    ]
+  }
+}

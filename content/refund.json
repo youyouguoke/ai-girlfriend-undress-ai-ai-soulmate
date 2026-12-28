@@ -1,0 +1,163 @@
+{
+  "title": "AI Girlfriend — Refunds",
+  "description": "How to ask AI Girlfriend for a refund on a paid plan: use the contact form, name the charge, and say what you expected back.",
+  "h1": "Refunds from AI Girlfriend",
+  "heroText": "This page is how you ask AI Girlfriend for a refund of a paid charge. Send the request through the [contact form](/contact/). Asking is not an approval.",
+  "ctas": [
+    {
+      "label": "Request a refund",
+      "href": "/contact/",
+      "primary": true
+    },
+    {
+      "label": "Read the plan prices",
+      "href": "/pricing/",
+      "primary": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "what-to-send",
+      "title": "What to send",
+      "body": "Write the details in the steps below. Skip any detail you do not have rather than guessing a figure.",
+      "steps": [
+        {
+          "title": "Name the plan",
+          "body": "Write Plus or Studio, and whether the plan renews each month or each year. The prices for those plans are on [AI Girlfriend plans](/pricing/)."
+        },
+        {
+          "title": "Name the charge",
+          "body": "Write the amount you were charged, the date, and the payment method. If that charge was the intro offer for new customers only, say so and write the amount you saw."
+        },
+        {
+          "title": "Name the character",
+          "body": "Quote the message you sent, and name the character as you saved it."
+        },
+        {
+          "title": "Leave the card number out",
+          "body": "Do not paste a full card number or a security code. The amount, the date, and the last four digits, if you have them, are enough."
+        }
+      ]
+    },
+    {
+      "id": "what-can-be-reviewed",
+      "title": "What this page does not decide",
+      "body": "Sending the message starts a review. It does not decide the outcome, and it does not replace the agreement on [the terms](/terms/).",
+      "items": [
+        {
+          "title": "A missing reply",
+          "body": "Describe a paid cloud generation that never arrived by the time on your statement. Disliking a reply that did arrive is not a billing question."
+        },
+        {
+          "title": "A figure that differs",
+          "body": "If the statement figure differs from the plan you selected at checkout, write both figures. The review compares them."
+        },
+        {
+          "title": "Nothing was billed",
+          "body": "No cloud generations are free (no free trial, taste or credit): they are sold on the paid plans only."
+        },
+        {
+          "title": "Another company's charge",
+          "body": "A payment to a different company is not a charge from this site. Quote the statement text so the two can be told apart."
+        }
+      ]
+    },
+    {
+      "id": "cancel-is-separate",
+      "title": "Cancel is separate",
+      "body": "Cancelling stops the next renewal of a month or year plan. It does not, by itself, return money already charged for the current period.",
+      "items": [
+        {
+          "title": "If you already cancelled",
+          "body": "Still send the refund message, and add the date you cancelled plus the charge you want looked at."
+        },
+        {
+          "title": "Where a deletion sits",
+          "body": "A request to delete saved data belongs on [the privacy page](/privacy/), not on this page."
+        }
+      ]
+    },
+    {
+      "id": "what-stays-on-the-device",
+      "title": "What stays on the device",
+      "body": "The free result is made on the visitor's own device and that file is never uploaded; each cloud generation sends the visitor's input to the site's server.",
+      "items": [
+        {
+          "title": "Local file",
+          "body": "A refund does not clear text chat saved on the device, character memory, or the opening line. Age confirmation is still required."
+        }
+      ]
+    },
+    {
+      "id": "who-reviews-it",
+      "title": "Who reviews it",
+      "body": "AI Girlfriend is an independent site run by its owner. That person reads each refund message in person."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Where does the money go if a refund is approved?",
+      "answer": "It goes back through the same payment method used at checkout. This page does not set how long a bank takes to show that return."
+    },
+    {
+      "question": "What if I do not have a receipt?",
+      "answer": "Send the plan name, a date range, and the amount you remember. A message with none of those cannot be matched to a payment."
+    },
+    {
+      "question": "Does a refund add cloud generations back?",
+      "answer": "No. Approving a refund does not add cloud generations to a plan. The size of each plan is stated with that plan, not here."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebPage",
+        "@id": "https://site.example/refund/#webpage",
+        "url": "https://site.example/refund/",
+        "name": "AI Girlfriend — Refunds",
+        "description": "How to ask AI Girlfriend for a refund on a paid plan: use the contact form, name the charge, and say what you expected back.",
+        "isPartOf": {
+          "@type": "WebSite",
+          "name": "AI Girlfriend",
+          "url": "https://site.example/"
+        },
+        "publisher": {
+          "@type": "Organization",
+          "name": "AI Girlfriend",
+          "url": "https://site.example/"
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "@id": "https://site.example/refund/#faq",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Where does the money go if a refund is approved?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "It goes back through the same payment method used at checkout. This page does not set how long a bank takes to show that return."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What if I do not have a receipt?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Send the plan name, a date range, and the amount you remember. A message with none of those cannot be matched to a payment."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does a refund add cloud generations back?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. Approving a refund does not add cloud generations to a plan. The size of each plan is stated with that plan, not here."
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

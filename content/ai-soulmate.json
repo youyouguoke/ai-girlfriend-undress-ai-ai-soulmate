@@ -1,0 +1,177 @@
+{
+  "title": "AI Girlfriend — AI Soulmate",
+  "description": "Continue the fictional adult already on this device and send the next message. AI Girlfriend opens that AI Soulmate chat here.",
+  "h1": "AI Soulmate",
+  "heroText": "This page opens the adult companion you already started and waits for your next message. You do not sign in or pay to send a message.",
+  "ctas": [
+    {
+      "label": "Send the next message",
+      "href": "/ai-soulmate/",
+      "primary": true
+    },
+    {
+      "label": "Read the rules of use",
+      "href": "/terms/",
+      "primary": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "continue-last",
+      "title": "Continue the last chat",
+      "body": "If this browser already holds a character from a previous visit, that chat is the one open here.",
+      "items": [
+        {
+          "title": "Same description",
+          "body": "The personality already saved is the one the reply uses. You are not asked to write it again."
+        },
+        {
+          "title": "Chat history",
+          "body": "The chat history in this browser is what the character answers from. You pick up the thread, not a blank page."
+        },
+        {
+          "title": "A plan you already bought",
+          "body": "If you have a plan, a cloud generation draws on it. Allowances and prices are only on [pricing](/pricing/)."
+        },
+        {
+          "title": "Adults",
+          "body": "You confirm you are 18 or older before the line goes out. If you are younger, leave this page."
+        }
+      ]
+    },
+    {
+      "id": "no-prior-chat",
+      "title": "No chat stored yet",
+      "body": "If this browser has no saved character, there is no thread to open. You write one here, and that person is the one this page keeps.",
+      "items": [
+        {
+          "title": "What you write",
+          "body": "Invent a name, set an adult age, and write a personality. That is the description the next visit will open."
+        },
+        {
+          "title": "The first send",
+          "body": "Your first message starts the thread. Until you send it, this page has nothing to continue."
+        },
+        {
+          "title": "What not to write",
+          "body": "Do not use a real person's name or an age that is not adult. This page will not start that chat."
+        }
+      ]
+    },
+    {
+      "id": "difference-from-home",
+      "title": "Not the home chat",
+      "body": "The home chat is where a new character starts. This page does not ask you to pick again.",
+      "items": [
+        {
+          "title": "Not a catalog",
+          "body": "You are not asked to browse a new character on each visit. One ongoing companion is the whole job of this page."
+        },
+        {
+          "title": "Where the reply is made",
+          "body": "The free reply is made on your own device and is never uploaded. Each cloud generation sends what you wrote to this site's server."
+        },
+        {
+          "title": "No count",
+          "body": "The device reply has no count."
+        },
+        {
+          "title": "Who runs it",
+          "body": "AI Girlfriend is an independent site run by its owner."
+        },
+        {
+          "title": "Save rules",
+          "body": "The save rules live on [how a reply is made](/methodology/). The home chat is the other door: [start there](/)."
+        }
+      ]
+    },
+    {
+      "id": "send-next",
+      "title": "Send the next message",
+      "body": "[Send the next message](/ai-soulmate/) in the chat above."
+    }
+  ],
+  "faq": [
+    {
+      "question": "What if I clear this browser's stored data?",
+      "answer": "The on-device thread is gone with that data. To ask for a paid account to be deleted as well, use the [contact](/contact/) form and include the account email. Storage periods are on the [privacy](/privacy/) page."
+    },
+    {
+      "question": "A reply broke the saved description. What do I send?",
+      "answer": "Use the [contact](/contact/) form. Include the saved description, the last line you sent, and the line that broke it."
+    },
+    {
+      "question": "Does buying a plan change which person this page opens?",
+      "answer": "No. The plan does not replace the person this page already holds."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "AI Girlfriend",
+            "item": "https://site.example/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "AI Soulmate",
+            "item": "https://site.example/ai-soulmate/"
+          }
+        ]
+      },
+      {
+        "@type": "SoftwareApplication",
+        "name": "AI Girlfriend",
+        "applicationCategory": "LifestyleApplication",
+        "operatingSystem": "Web",
+        "url": "https://site.example/ai-soulmate/",
+        "description": "Continue a fictional adult chat already started on this device.",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        },
+        "publisher": {
+          "@type": "Organization",
+          "name": "AI Girlfriend",
+          "url": "https://site.example/"
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "What if I clear this browser's stored data?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "The on-device thread is gone with that data. To ask for a paid account to be deleted as well, use the contact form and include the account email. Storage periods are on the privacy page."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "A reply broke the saved description. What do I send?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Use the contact form. Include the saved description, the last line you sent, and the line that broke it."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does buying a plan change which person this page opens?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. The plan does not replace the person this page already holds."
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

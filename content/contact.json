@@ -1,0 +1,77 @@
+{
+  "title": "AI Girlfriend contact form",
+  "description": "Use the form to tell AI Girlfriend about a wrong reply, a plan, or a deletion request. Include the facts named on this page.",
+  "h1": "Contact AI Girlfriend",
+  "heroText": "Write through the form on this page. Say what you need in the message; this page has no other way to reach the site.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "what-to-include",
+      "title": "What to include",
+      "body": "A useful message names the problem and the facts needed to act on it.",
+      "items": [
+        {
+          "title": "Wrong reply",
+          "body": "If a reply looks wrong, include the message you sent and the reply you expected."
+        },
+        {
+          "title": "Missing feature",
+          "body": "Name the conversation you wanted and what you could not do."
+        },
+        {
+          "title": "Plan or charge",
+          "body": "Include the plan name and the charge date. Prices are on [AI Girlfriend pricing](/pricing/)."
+        },
+        {
+          "title": "Privacy or deletion",
+          "body": "Say whether you want a copy or deletion. The notice is on [Privacy](/privacy/)."
+        },
+        {
+          "title": "Refund",
+          "body": "Include the plan name, the charge date, and what you expected to receive. The policy is on [Refunds](/refunds/)."
+        }
+      ]
+    },
+    {
+      "id": "cannot-help",
+      "title": "What this form cannot do",
+      "body": "This form cannot take the place of emergency services or of another company's support.",
+      "items": [
+        {
+          "title": "Emergency",
+          "body": "If someone is in immediate danger, contact local emergency services. This form is not an emergency line."
+        },
+        {
+          "title": "Someone else's plan",
+          "body": "A charge question has to come from the person who paid. The form cannot change a stranger's plan."
+        },
+        {
+          "title": "Care",
+          "body": "Do not use this form to seek counselling or medical help. The chat is not a care service."
+        }
+      ]
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "AI Girlfriend chat",
+            "item": "https://site.example/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Contact",
+            "item": "https://site.example/contact/"
+          }
+        ]
+      }
+    ]
+  }
+}

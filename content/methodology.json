@@ -1,0 +1,107 @@
+{
+  "title": "AI Girlfriend: how it replies",
+  "description": "What AI Girlfriend keeps for the next visit, what a reply refuses, and where the reply is made.",
+  "h1": "How it replies",
+  "heroText": "This page says what a reply keeps, what it refuses, and where it is made. The chat is on [AI Girlfriend chat](/).",
+  "ctas": [
+    {
+      "label": "Send a message",
+      "href": "/",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "what-is-saved",
+      "title": "What is saved",
+      "body": "The character and the chat with them stay on your device, which is what makes this a persistent companion.",
+      "items": [
+        {
+          "title": "The character",
+          "body": "The fictional adult you picked or wrote is kept, so the next visit does not start from a blank page."
+        },
+        {
+          "title": "The chat",
+          "body": "Messages in that chat stay with the character. That saved chat is the memory the next reply can follow."
+        },
+        {
+          "title": "Next visit",
+          "body": "Open the same browser and the same companion is still there."
+        }
+      ]
+    },
+    {
+      "id": "what-is-refused",
+      "title": "What is refused",
+      "body": "A reply is refused when the request falls outside this chat.",
+      "items": [
+        {
+          "title": "18 or older",
+          "body": "The chat is only for someone 18 or older. Anyone younger is refused before a character replies."
+        },
+        {
+          "title": "Not therapy",
+          "body": "This is not therapy and not a crisis, medical, or legal service. A reply is fiction, not care."
+        },
+        {
+          "title": "Real people",
+          "body": "The character has to be fictional. A request to pose as a real person is refused."
+        },
+        {
+          "title": "Roleplay",
+          "body": "Roleplay that asks for a real person is refused. The only roleplay kept is a scene with the fictional adult."
+        }
+      ]
+    },
+    {
+      "id": "where-data-stays",
+      "title": "Where data stays",
+      "body": "Where a reply is made decides whether your words leave the device. The notice is on [Privacy](/privacy/), and cloud plans are on [AI Girlfriend pricing](/pricing/).",
+      "steps": [
+        {
+          "title": "On your device",
+          "body": "The free result is made on your own device and that file is never uploaded."
+        },
+        {
+          "title": "On the server",
+          "body": "Each cloud generation sends your input to the site's server. Only a paid plan can ask for that."
+        }
+      ]
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "AI Girlfriend chat",
+            "item": "https://site.example/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "How it replies",
+            "item": "https://site.example/methodology/"
+          }
+        ]
+      },
+      {
+        "@type": "Article",
+        "headline": "How it replies",
+        "author": {
+          "@type": "Organization",
+          "name": "AI Girlfriend"
+        },
+        "publisher": {
+          "@type": "Organization",
+          "name": "AI Girlfriend"
+        },
+        "mainEntityOfPage": "https://site.example/methodology/"
+      }
+    ]
+  }
+}

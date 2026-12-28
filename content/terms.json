@@ -1,0 +1,79 @@
+{
+  "title": "AI Girlfriend terms of use",
+  "description": "Who may use AI Girlfriend, and which pages state the plans, the refund rules, and the privacy notice.",
+  "h1": "AI Girlfriend terms",
+  "heroText": "These terms are the agreement for the chat. AI Girlfriend is an independent site run by its owner.",
+  "ctas": [
+    {
+      "label": "Read the plans",
+      "href": "/pricing/",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "who-may-use",
+      "title": "Who may use it",
+      "body": "The chat is limited to adults, and every character is fictional.",
+      "items": [
+        {
+          "title": "Age",
+          "body": "Starting a chat confirms that you are 18 or older."
+        },
+        {
+          "title": "Fiction",
+          "body": "The chat is not a real relationship and not professional advice."
+        },
+        {
+          "title": "Independence",
+          "body": "AI Girlfriend is not affiliated with, sponsored by, or endorsed by any other companion product."
+        }
+      ]
+    },
+    {
+      "id": "other-pages",
+      "title": "Other pages in this agreement",
+      "body": "Price, allowance, cancellation, and data handling live on their own pages, and those pages are part of this agreement.",
+      "items": [
+        {
+          "title": "Plans",
+          "body": "Prices and cloud allowances are stated only on [AI Girlfriend pricing](/pricing/)."
+        },
+        {
+          "title": "Refunds",
+          "body": "How to cancel, and when a charge is refunded, is stated only on [Refunds](/refunds/)."
+        },
+        {
+          "title": "Data",
+          "body": "What the site receives, and how to ask for deletion, is in [Privacy](/privacy/)."
+        },
+        {
+          "title": "Harm",
+          "body": "Do not use the chat to hurt a real person, to seek emergency help, or to send someone else's private material."
+        }
+      ]
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "AI Girlfriend chat",
+            "item": "https://site.example/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Terms",
+            "item": "https://site.example/terms/"
+          }
+        ]
+      }
+    ]
+  }
+}

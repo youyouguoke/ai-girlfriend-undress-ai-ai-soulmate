@@ -1,0 +1,79 @@
+{
+  "title": "AI Girlfriend privacy notice",
+  "description": "What AI Girlfriend receives when you buy or use a cloud reply, and how to ask for a copy or deletion.",
+  "h1": "AI Girlfriend privacy",
+  "heroText": "This privacy notice says what AI Girlfriend receives, why, and how to ask for a copy or deletion. Where a reply is made is in [how it replies](/methodology/).",
+  "ctas": [
+    {
+      "label": "Ask about your data",
+      "href": "/contact/",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "what-the-site-receives",
+      "title": "What the site receives",
+      "body": "The site receives data when you buy a plan or ask for a cloud reply, not when a reply stays on the device.",
+      "items": [
+        {
+          "title": "Cloud message",
+          "body": "The message you submit for a cloud reply is received so that reply can be produced."
+        },
+        {
+          "title": "Account",
+          "body": "Checkout creates an account that holds the plan you bought. It is not a public profile."
+        },
+        {
+          "title": "Card payment",
+          "body": "The card is handled at checkout. This site's form does not ask for a card number."
+        },
+        {
+          "title": "Cookies",
+          "body": "Cookies are listed on [Cookies](/cookies/), not in this notice."
+        }
+      ]
+    },
+    {
+      "id": "your-requests",
+      "title": "Your requests",
+      "body": "Ask for a copy or deletion of server-side data through the [contact form](/contact/).",
+      "items": [
+        {
+          "title": "What to include",
+          "body": "Say whether you want a copy or deletion, and include the plan name if you bought one."
+        },
+        {
+          "title": "On your device",
+          "body": "A file that never left your device cannot be deleted from here. You clear that file in your own browser."
+        },
+        {
+          "title": "Who decides",
+          "body": "Who runs the site is stated in [Terms](/terms/)."
+        }
+      ]
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "AI Girlfriend chat",
+            "item": "https://site.example/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Privacy",
+            "item": "https://site.example/privacy/"
+          }
+        ]
+      }
+    ]
+  }
+}
