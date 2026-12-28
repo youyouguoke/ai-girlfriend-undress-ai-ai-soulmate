@@ -91,13 +91,15 @@
             "cells": [
               "Cloud generations a month",
               "None",
-              "400"
+              "400",
+              "1200"
             ]
           },
           {
             "cells": [
               "Where the reply is made",
               "On your device",
+              "Sent to the site's server",
               "Sent to the site's server"
             ]
           },
@@ -105,6 +107,7 @@
             "cells": [
               "Sign-in",
               "Not required",
+              "Comes with checkout",
               "Comes with checkout"
             ]
           }

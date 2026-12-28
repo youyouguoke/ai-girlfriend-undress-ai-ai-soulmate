@@ -1,40 +1,39 @@
 "use client";
 
-import type { ReactNode } from "react";
 import { useState } from "react";
+import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { AccountArea } from "@/components/AccountArea";
+import { SiteEvents } from "@/components/SiteEvents";
 import type { SiteConfig } from "@/lib/site-config";
-import { siteConfig as defaultConfig } from "@/lib/site-config";
 import { uiStringsFor } from "@/lib/ui-strings";
 
-function samePath(current: string, href: string): boolean {
-  const clean = (value: string) => (value.length > 1 ? value.replace(/\/$/, "") : value);
-  return clean(current || "/") === clean(href);
+function isCurrent(pathname: string, href: string) {
+  if (href === "/") return pathname === "/";
+  return pathname === href || pathname.startsWith(href);
 }
 
 export function SiteHeader({ config, currentPath }: { config: SiteConfig; currentPath?: string }) {
   const pathname = currentPath || usePathname() || "/";
   const strings = uiStringsFor(config.language);
   const [open, setOpen] = useState(false);
-  const links = config.nav ?? [];
-  const groups = config.footerGroups ?? [];
+  const primary = config.nav.filter((item) => item.href !== "/" && item.label !== config.brandName);
+
 
   return (
     <header className="site-header">
-      <a className="site-brand" href="/">
-        {config.brandLogo ? (
-          <img className="brand-logo" src={config.brandLogo} alt="" width={36} height={36} />
-        ) : null}
-        <span>{config.brandName}</span>
-      </a>
-      <nav className="site-nav" aria-label={config.brandName}>
-        {links.map((item) => (
-          <a key={item.href} href={item.href} aria-current={samePath(pathname, item.href) ? "page" : undefined}>
-            {item.label}
-          </a>
-        ))}
-      </nav>
+      <a className="skip-link" href="#content">{strings.skip}</a>
+      <Link href="/" className="site-brand" aria-label={config.brandName}>
+        {config.brandLogo ? <img className="brand-logo" src={config.brandLogo} alt="" width={28} height={28} /> : null}
+        <span className="brand-name">{config.brandName}</span>
+      </Link>
+      <nav className="site-nav desktop-nav" aria-label={config.brandName}>
+          {primary.map((item) => (
+            <Link key={item.href} href={item.href} aria-current={isCurrent(pathname, item.href) ? "page" : undefined}>
+              {item.label}
+            </Link>
+          ))}
+        </nav>
       <div className="site-header-end">
         <AccountArea />
         <button
@@ -44,66 +43,56 @@ export function SiteHeader({ config, currentPath }: { config: SiteConfig; curren
           aria-controls="site-drawer"
           onClick={() => setOpen((value) => !value)}
         >
-          {strings.menu}
+          {open ? strings.close : strings.menuShort}
         </button>
       </div>
       {open ? (
-        <div id="site-drawer" className="site-drawer">
-          <nav aria-label={strings.menu}>
-            {links.map((item) => (
-              <a key={item.href} href={item.href} aria-current={samePath(pathname, item.href) ? "page" : undefined} onClick={() => setOpen(false)}>
-                {item.label}
-              </a>
-            ))}
-            {groups.flatMap((group) =>
-              group.links
-                .filter((link) => !links.some((item) => item.href === link.href))
-                .map((link) => (
-                  <a key={link.href} href={link.href} onClick={() => setOpen(false)}>
-                    {link.label}
-                  </a>
-                )),
-            )}
-          </nav>
+        <nav id="site-drawer" className="site-drawer" aria-label={strings.menu}>
+          {config.nav.map((item) => (
+            <Link key={item.href} href={item.href} aria-current={isCurrent(pathname, item.href) ? "page" : undefined} onClick={() => setOpen(false)}>
+              {item.label}
+            </Link>
+          ))}
           <AccountArea layout="list" />
-        </div>
+        </nav>
       ) : null}
     </header>
   );
 }
 
-export function SiteFooter({ config = defaultConfig }: { config?: SiteConfig }) {
-  const groups = config.footerGroups ?? [];
+export function SiteFooter({ config }: { config: SiteConfig }) {
+  const strings = uiStringsFor(config.language);
   return (
     <footer className="site-footer">
-      <div className="site-footer-groups">
-        {groups.map((group) => (
+      <SiteEvents />
+      <div className="footer-groups">
+        {(config.footerGroups ?? []).map((group) => (
           <nav key={group.title} aria-label={group.title}>
             <p>{group.title}</p>
-            <ul>
-              {group.links.map((link) => (
-                <li key={link.href}>
-                  <a href={link.href}>{link.label}</a>
-                </li>
-              ))}
-            </ul>
+            {group.links.map((link) => (
+              <Link key={link.href} href={link.href}>{link.label}</Link>
+            ))}
           </nav>
         ))}
       </div>
-      {config.footerNote ? <p className="site-footer-note">{config.footerNote}</p> : null}
+      <p className="footer-note">{config.footerNote || strings.footerNote}</p>
     </footer>
   );
 }
 
-export function PageShell({ children, config = defaultConfig, currentPath }: { children: ReactNode; config?: SiteConfig; currentPath?: string }) {
-  const strings = uiStringsFor(config.language);
+export function PageShell({
+  config,
+  currentPath,
+  children,
+}: {
+  config: SiteConfig;
+  currentPath?: string;
+  children: React.ReactNode;
+}) {
   return (
     <>
-      <a className="skip-link" href="#main">
-        {strings.skip}
-      </a>
       <SiteHeader config={config} currentPath={currentPath} />
-      <main id="main">{children}</main>
+      <main id="content">{children}</main>
       <SiteFooter config={config} />
     </>
   );

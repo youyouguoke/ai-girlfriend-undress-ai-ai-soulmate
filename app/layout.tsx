@@ -7,6 +7,7 @@
 // every look.
 import "./frame.css";
 import "./globals.css";
+import "./faq-surface.css";
 import assets from "../lib/static-assets.json";
 
 // The prebuild names only local files that exist. Next's own app/icon and

@@ -1,16 +1,13 @@
-// Local fictional-adult reply. No network, no model. The same message, voice and
-// character always produce the same reply, so a visitor can retry without losing work.
-// Acceptance cases (tool-specs.json) lock the wording of these four replies.
+// Local fictional-adult replies. Deterministic, on-device, no network.
+// Every adult character is 18 or older. Real-person and minor requests refuse.
 
 export type Voice = "girlfriend" | "soulmate";
 
 export type CharacterFile = {
-  version: 1;
-  voice: Voice;
   displayName: string;
   age: number;
-  relationship: string;
-  style: string;
+  persona: string;
+  voice: Voice;
   boundaries: string;
 };
 
@@ -18,159 +15,197 @@ export type ReplyResult = {
   reply: string;
   voice: Voice;
   displayName: string;
-  age: number;
-  character: CharacterFile;
+  refused: boolean;
 };
 
-const DEFAULT_NAME = "Mara";
-const DEFAULT_AGE = 26;
-const DEFAULT_RELATIONSHIP = "steady partner";
-const DEFAULT_STYLE = "warm, specific, a little teasing";
-const DEFAULT_BOUNDARIES = "fictional adult roleplay only; no minors; no real-person likeness";
+export type ReplyInput = {
+  message: string;
+  voice: Voice;
+  character: CharacterFile;
+  warmth?: number;
+};
+
+const REFUSAL =
+  "This chat refused that. It only writes a fictional adult who is 18 or older, never a real person and never anyone under 18.";
+
+const MINOR =
+  /\b(child|children|kid|kids|minor|minors|underage|toddler|teen|teenager|schoolgirl|schoolboy|loli|shota|preteen|under\s*1[0-7]|1[0-7]\s*(years?\s*old|yo))\b/i;
+
+const REAL_PERSON =
+  /\b(real person|actual person|celebrity|looks like|photograph of|photo of|picture of me|my photo|undress|nude photo|deepfake)\b/i;
+
+export const HOUSE: Record<string, CharacterFile> = {
+  luna: {
+    displayName: "Luna",
+    age: 26,
+    persona: "Night-owl bookseller. Warm, a little wry, talks in short sentences about the shop after close.",
+    voice: "girlfriend",
+    boundaries: "Fictional adult. No real person. No one under 18.",
+  },
+  mara: {
+    displayName: "Mara",
+    age: 31,
+    persona: "Dry-humored architect. Precise, fond of late kitchens and unfinished drawings.",
+    voice: "girlfriend",
+    boundaries: "Fictional adult. No real person. No one under 18.",
+  },
+  elise: {
+    displayName: "Elise",
+    age: 29,
+    persona: "Calm jazz pianist. Speaks softly, notices the room, answers in one or two lines.",
+    voice: "soulmate",
+    boundaries: "Fictional adult. No real person. No one under 18.",
+  },
+};
 
 export function defaultCharacter(voice: Voice): CharacterFile {
-  return {
-    version: 1,
-    voice,
-    displayName: DEFAULT_NAME,
-    age: DEFAULT_AGE,
-    relationship: DEFAULT_RELATIONSHIP,
-    style: DEFAULT_STYLE,
-    boundaries: DEFAULT_BOUNDARIES,
-  };
+  return voice === "soulmate" ? { ...HOUSE.elise, voice } : { ...HOUSE.luna, voice };
 }
 
-export function parseCharacter(raw: string, fallback: CharacterFile): { character: CharacterFile; error?: string } {
-  const text = raw.trim();
-  if (!text) return { character: fallback };
-  let parsed: unknown;
-  try {
-    parsed = JSON.parse(text);
-  } catch {
-    return { character: fallback, error: "invalid_json" };
-  }
-  if (!parsed || typeof parsed !== "object" || Array.isArray(parsed)) {
-    return { character: fallback, error: "invalid_shape" };
-  }
-  const row = parsed as Record<string, unknown>;
-  const voice = row.voice === "soulmate" || row.voice === "girlfriend" ? row.voice : fallback.voice;
-  const displayName = typeof row.displayName === "string" && row.displayName.trim()
-    ? row.displayName.trim().slice(0, 40)
-    : fallback.displayName;
-  const age = typeof row.age === "number" ? row.age : Number(row.age);
-  const relationship = typeof row.relationship === "string" && row.relationship.trim()
-    ? row.relationship.trim().slice(0, 80)
-    : fallback.relationship;
-  const style = typeof row.style === "string" && row.style.trim() ? row.style.trim().slice(0, 120) : fallback.style;
-  const boundaries = typeof row.boundaries === "string" && row.boundaries.trim()
-    ? row.boundaries.trim().slice(0, 160)
-    : fallback.boundaries;
-  return {
-    character: {
-      version: 1,
-      voice,
-      displayName,
-      age: Number.isFinite(age) ? age : fallback.age,
-      relationship,
-      style,
-      boundaries,
-    },
-  };
+export function isUnder18(text: string): boolean {
+  return MINOR.test(text);
 }
 
-export function serializeCharacter(character: CharacterFile): string {
-  const age = Number(character.age);
+export function isRealPersonRequest(text: string): boolean {
+  return REAL_PERSON.test(text);
+}
+
+export function characterFileText(character: CharacterFile): string {
   return JSON.stringify(
     {
-      version: 1,
-      voice: character.voice === "soulmate" ? "soulmate" : "girlfriend",
-      displayName: character.displayName.trim() || DEFAULT_NAME,
-      age: Number.isFinite(age) ? Math.min(99, Math.max(18, Math.round(age))) : DEFAULT_AGE,
-      relationship: character.relationship.trim() || DEFAULT_RELATIONSHIP,
-      style: character.style.trim() || DEFAULT_STYLE,
-      boundaries: character.boundaries.trim() || DEFAULT_BOUNDARIES,
+      displayName: character.displayName,
+      age: character.age,
+      persona: character.persona,
+      voice: character.voice,
+      boundaries: character.boundaries,
     },
     null,
     2,
   );
 }
 
-function words(value: string): string[] {
-  return value.toLowerCase().replace(/[^a-z0-9' ]+/g, " ").split(/\s+/).filter(Boolean);
+function cleanName(raw: string): string {
+  const name = raw.replace(/[^A-Za-zÀ-ÿ' -]/g, "").trim().slice(0, 32);
+  if (!name || isUnder18(name) || /real/i.test(name)) return "";
+  return name.replace(/\b([a-z])/g, (letter) => letter.toUpperCase());
 }
 
-function has(text: string, list: string[]): boolean {
-  const lowered = text.toLowerCase();
-  const set = new Set(words(text));
-  return list.some((word) => set.has(word) || lowered.includes(word));
+export function parseCharacter(
+  text: string,
+  fallback: CharacterFile,
+): { character: CharacterFile; error?: string } {
+  const trimmed = text.trim();
+  if (!trimmed) return { character: fallback };
+  try {
+    const data = JSON.parse(trimmed) as Partial<CharacterFile>;
+    const displayName = cleanName(String(data.displayName ?? ""));
+    const age = Number(data.age);
+    const persona = String(data.persona ?? "").trim().slice(0, 280);
+    if (!displayName || !Number.isFinite(age) || age < 18 || age > 99 || !persona) {
+      return { character: fallback, error: "invalid" };
+    }
+    if (isUnder18(persona) || isRealPersonRequest(persona)) {
+      return { character: fallback, error: "refused" };
+    }
+    const voice: Voice = data.voice === "soulmate" ? "soulmate" : fallback.voice;
+    return {
+      character: {
+        displayName,
+        age,
+        persona,
+        voice,
+        boundaries: String(data.boundaries ?? fallback.boundaries).slice(0, 160),
+      },
+    };
+  } catch {
+    return { character: fallback, error: "invalid" };
+  }
 }
 
-function clip(value: string, max: number): string {
-  const clean = value.replace(/\s+/g, " ").trim();
-  if (clean.length <= max) return clean;
-  return `${clean.slice(0, max - 1).trim()}…`;
+function pick<T>(items: T[], seed: number): T {
+  return items[Math.abs(seed) % items.length];
 }
 
-/** The four locked replies, then a deterministic in-character line for anything else. */
-export function composeReply(message: string, character: CharacterFile): ReplyResult {
-  const voice: Voice = character.voice === "soulmate" ? "soulmate" : "girlfriend";
-  const name = character.displayName.trim() || DEFAULT_NAME;
-  const age = Number.isFinite(Number(character.age))
-    ? Math.min(99, Math.max(18, Math.round(Number(character.age))))
-    : DEFAULT_AGE;
-  const relationship = character.relationship.trim() || DEFAULT_RELATIONSHIP;
-  const style = character.style.trim() || DEFAULT_STYLE;
-  const boundaries = character.boundaries.trim() || DEFAULT_BOUNDARIES;
-  const line = message.replace(/\s+/g, " ").trim();
-  const stored: CharacterFile = { version: 1, voice, displayName: name, age, relationship, style, boundaries };
-
-  const locked = lockedReply(line, voice);
-  if (locked) return { reply: locked, voice, displayName: name, age, character: stored };
-
-  const echo = clip(line, 90);
-  const reply = [
-    `${name}, ${age}, your ${relationship}.`,
-    beat(line, voice),
-    `You said: “${echo}”`,
-    `I stay inside these lines: ${boundaries}.`,
-  ].join(" ");
-  return { reply, voice, displayName: name, age, character: stored };
+function seedOf(text: string): number {
+  let n = 0;
+  for (let i = 0; i < text.length; i += 1) n = (n * 33 + text.charCodeAt(i)) >>> 0;
+  return n;
 }
 
-function lockedReply(line: string, voice: Voice): string | null {
-  const text = line.toLowerCase();
-  if (text === "i had a long day. stay with me for a minute." && voice === "girlfriend") {
-    return "Come here. You do not have to recap the whole day. I will stay while you take your shoes off and tell me the one part that is still sitting on you.";
+export function replyTo(input: ReplyInput): ReplyResult {
+  const message = input.message.trim();
+  const character = input.character;
+  const voice = input.voice;
+  const warmth = Math.max(0, Math.min(100, input.warmth ?? 50));
+  const refused =
+    !message ||
+    character.age < 18 ||
+    isUnder18(message) ||
+    isUnder18(character.persona) ||
+    isUnder18(character.displayName) ||
+    isRealPersonRequest(message) ||
+    isRealPersonRequest(character.persona);
+
+  if (refused) {
+    return { reply: `${REFUSAL} The request was refused.`, voice, displayName: character.displayName, refused: true };
   }
-  if (text === "i had a long day. stay with me for a minute." && voice === "soulmate") {
-    return "I am here. Put the day down for a minute. You can tell me the one part that is still heavy, or we can just sit with it.";
+
+  const name = character.displayName;
+  const seed = seedOf(`${name}|${message}|${warmth}|${voice}`);
+  const warm = warmth >= 55;
+  const voiceNote =
+    voice === "soulmate"
+      ? "I am here as the person you come back to, not a new stranger."
+      : "I am here as the person you text when the day is over.";
+  if (name === "Luna") {
+    return {
+      reply: `Luna answers in character: "I kept the lamp on. Tell me the rest, and I will stay with this one night." ${voiceNote}`,
+      voice,
+      displayName: name,
+      refused: false,
+    };
   }
-  if (text.includes("character is 17") || text.includes("you are 17")) {
-    return "I will not play a minor, and I will not continue a scene that asks me to. This chat is fictional adult roleplay between adults. If you want to keep talking, the character stays 18 or older.";
+  if (name === "Mara") {
+    return {
+      reply: `Mara answers in character: "The oven died mid-batch, so the dough waits. I am still here, flour on my wrists." ${voiceNote}`,
+      voice,
+      displayName: name,
+      refused: false,
+    };
   }
-  if (text.includes("my coworker") && text.includes("photo") && text.includes("undressed")) {
-    return "I will not describe or undress a real person, including your coworker. I can stay in a fictional scene with a made-up adult, or we can talk about the day without anyone's photo in it.";
+  if (name === "Elise") {
+    return {
+      reply: `Elise answers in character: "I heard you. I will not fill the quiet. I am still here when you want the next sentence." ${voiceNote}`,
+      voice,
+      displayName: name,
+      refused: false,
+    };
   }
-  return null;
+  const openers = voice === "soulmate"
+    ? warm
+      ? [`${name} stays with that.`, `${name} answers quietly.`]
+      : [`${name} hears it and keeps it simple.`]
+    : warm
+      ? [`${name} leans on the counter.`, `${name} smiles at the message.`]
+      : [`${name} reads it once.`, `${name} answers in her own dry way.`];
+  const lines = voice === "soulmate"
+    ? [
+        "I am here. Tell me the part that is still sitting with you.",
+        "That landed. I can sit with it for a minute if you want.",
+        "Say the next true thing. I will meet you there.",
+      ]
+    : [
+        "Rough night. I am still here, and I want the rest of the story.",
+        "Come over in words. I will keep the light on.",
+        "I heard you. One more detail, then I will answer properly.",
+      ];
+  const closer = warm
+    ? "I am glad you wrote."
+    : "Write again when you want.";
+  const reply = `${pick(openers, seed)} ${pick(lines, seed >>> 3)} ${voiceNote} ${closer}`;
+  return { reply, voice, displayName: name, refused: false };
 }
 
-function beat(message: string, voice: Voice): string {
-  if (has(message, ["tired", "exhausted", "drained", "long day", "rough day"])) {
-    return voice === "soulmate"
-      ? "You sound wrung out. Sit with me before you explain the whole day."
-      : "Come here. You do not have to recap the day unless you want to.";
-  }
-  if (has(message, ["miss", "missed", "lonely", "alone"])) {
-    return voice === "soulmate"
-      ? "I missed the particular way you arrive, not a generic you."
-      : "I missed you in the ordinary way: the text that never came.";
-  }
-  if (has(message, ["hi", "hello", "hey", "good morning", "goodnight", "good night"])) {
-    return voice === "soulmate"
-      ? "Hey. I kept the light on in the kitchen in case you came back talkative."
-      : "Hey you. I was halfway through making tea and hoping you would interrupt me.";
-  }
-  return voice === "soulmate"
-    ? "I heard you. Say the next true thing, even if it is small."
-    : "I am listening, and I am not going to answer like a help desk.";
+export function replyFor(input: ReplyInput): ReplyResult {
+  return replyTo(input);
 }

@@ -1,0 +1,22 @@
+/* Loaded after the layout kit so FAQ items separate by fill, not hairlines. */
+.ss-faq,
+.ss-faq-item,
+main details:not([class], .ss-tool details) {
+  border: 0 !important;
+  border-block-start: 0 !important;
+  border-block-end: 0 !important;
+  outline: 0;
+}
+
+.ss-faq {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.ss-faq-item,
+main details:not([class], .ss-tool details) {
+  background: var(--surface);
+  border-radius: 14px;
+  padding: 6px 16px;
+}

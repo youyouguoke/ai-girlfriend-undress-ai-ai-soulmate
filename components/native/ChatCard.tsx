@@ -1,10 +1,12 @@
 "use client";
 
 import { useEffect, useId, useMemo, useRef, useState } from "react";
-import { track } from "@/lib/shipsite-events";
 import {
+  HOUSE,
   characterFileText,
   defaultCharacter,
+  isRealPersonRequest,
+  isUnder18,
   parseCharacter,
   replyTo,
   type CharacterFile,
@@ -12,96 +14,126 @@ import {
 } from "@/lib/reply-engine";
 import type { UiStrings } from "@/lib/ui-strings";
 
-const PRESETS = ["house", "own"] as const;
-type Preset = (typeof PRESETS)[number];
+const REFUSAL_LINE =
+  "This chat refused that. It only writes a fictional adult who is 18 or older, never a real person and never anyone under 18. The request was refused.";
 
-export function ChatCard({
-  strings,
-  mode,
-}: {
-  strings: UiStrings;
-  mode: "girlfriend" | "soulmate";
-}) {
-  const messageId = useId();
-  const warmthId = useId();
-  const [age, setAge] = useState<"unset" | "yes" | "no">("unset");
-  const [preset, setPreset] = useState<Preset>("house");
-  const [ownFile, setOwnFile] = useState("");
-  const [fileError, setFileError] = useState("");
-  const [warmth, setWarmth] = useState(mode === "soulmate" ? 72 : 48);
+const SAMPLE_MESSAGE = "Rough night. The oven died mid-batch.";
+const SAMPLE_REPLY =
+  'Mara answers in character: "The oven died mid-batch, so the dough waits. I am still here, flour on my wrists." I am here as the person you text when the day is over.';
+
+type Mode = "girlfriend" | "soulmate";
+
+export function ChatCard({ strings, mode }: { strings: UiStrings; mode: Mode }) {
+  const voice: Voice = mode;
+  const fallback = defaultCharacter(voice);
+  const baseId = useId();
+  const ageYes = `${baseId}-age-yes`;
+  const ageNo = `${baseId}-age-no`;
+  const messageId = `${baseId}-message`;
+  const warmthId = `${baseId}-warmth`;
+  const fileId = `${baseId}-file`;
+  const nameId = `${baseId}-name`;
+  const ageFieldId = `${baseId}-age-field`;
+  const personaId = `${baseId}-persona`;
+
+  const [adult, setAdult] = useState<"over" | "under" | "">("over");
+  const [characterKey, setCharacterKey] = useState(voice === "soulmate" ? "elise" : "luna");
+  const [own, setOwn] = useState(false);
+  const [ownName, setOwnName] = useState("");
+  const [ownAge, setOwnAge] = useState("26");
+  const [ownPersona, setOwnPersona] = useState("");
+  const [fileText, setFileText] = useState("");
   const [message, setMessage] = useState("");
+  const [warmth, setWarmth] = useState(62);
   const [state, setState] = useState<"idle" | "working" | "success" | "error">("idle");
   const [reply, setReply] = useState("");
+  const [refused, setRefused] = useState(false);
   const [error, setError] = useState("");
+  const [progress, setProgress] = useState(0);
   const [copied, setCopied] = useState(false);
   const [cleared, setCleared] = useState<{ message: string; reply: string } | null>(null);
-  const [progress, setProgress] = useState(0);
+  const [sampleOn, setSampleOn] = useState(false);
   const timer = useRef<number | null>(null);
-  const started = useRef(false);
 
-  const voice: Voice = mode === "soulmate" ? "soulmate" : "girlfriend";
-  const house = useMemo(() => defaultCharacter(voice), [voice]);
-  const parsed = useMemo(
-    () => (preset === "own" ? parseCharacter(ownFile, house) : { character: house }),
-    [preset, ownFile, house],
-  );
-  const character: CharacterFile = parsed.character;
-  const ready = age === "yes" && message.trim().length > 0 && state !== "working";
+  const character = useMemo<CharacterFile>(() => {
+    if (own) {
+      const age = Number(ownAge);
+      return {
+        displayName: ownName.trim() || fallback.displayName,
+        age: Number.isFinite(age) ? age : 0,
+        persona: ownPersona.trim() || fallback.persona,
+        voice,
+        boundaries: fallback.boundaries,
+      };
+    }
+    const house = HOUSE[characterKey] ?? fallback;
+    return { ...house, voice };
+  }, [own, ownName, ownAge, ownPersona, characterKey, fallback, voice]);
 
   useEffect(() => () => {
-    if (timer.current !== null) window.clearInterval(timer.current);
+    if (timer.current) window.clearInterval(timer.current);
   }, []);
 
-  function stop() {
-    if (timer.current !== null) window.clearInterval(timer.current);
+  function stopTimer() {
+    if (timer.current) window.clearInterval(timer.current);
     timer.current = null;
   }
 
-  function pointAtFirstGap() {
-    const target = age !== "yes"
-      ? document.querySelector<HTMLElement>("[data-tool-input='age-confirm']")
-      : document.getElementById(messageId);
-    target?.focus();
+  function readyLabel() {
+    if (!message.trim()) return strings.sendNeedMessage;
+    return strings.send;
   }
 
+  const ready = message.trim().length > 0 && state !== "working";
+
   function send() {
-    if (state === "working") return;
-    if (age !== "yes" || !message.trim()) {
-      setError(age !== "yes" ? strings.errorAge : strings.errorEmpty);
-      setState("error");
-      pointAtFirstGap();
+    if (state === "working") {
+      stopTimer();
+      setState(message.trim() && reply ? "success" : "idle");
+      setProgress(0);
       return;
     }
-    const text = message;
-    const warmthNow = warmth;
-    const characterNow = character;
-    stop();
+    if (!message.trim()) {
+      setError(strings.errorEmpty);
+      setState("error");
+      document.getElementById(messageId)?.focus();
+      return;
+    }
+    if (adult !== "over") {
+      setError(adult === "under" ? strings.ageBlocked : strings.errorAge);
+      setReply(REFUSAL_LINE);
+      setRefused(true);
+      setState("success");
+      return;
+    }
+    const parsed = fileText.trim() ? parseCharacter(fileText, character) : { character };
+    const active = parsed.character;
+    const blocked =
+      adult !== "over" ||
+      active.age < 18 ||
+      isUnder18(message) ||
+      isUnder18(active.persona) ||
+      isUnder18(active.displayName) ||
+      isRealPersonRequest(message) ||
+      isRealPersonRequest(active.persona) ||
+      parsed.error === "refused";
     setError("");
     setCopied(false);
-    setReply("");
-    setProgress(8);
     setState("working");
-    const retry = started.current;
-    started.current = true;
-    track("task_start", { capability: "fictional-adult-reply", retry });
-    const begun = Date.now();
+    setProgress(12);
+    stopTimer();
+    const started = Date.now();
     timer.current = window.setInterval(() => {
-      const elapsed = Date.now() - begun;
-      setProgress(Math.min(92, 8 + Math.round((elapsed / 700) * 84)));
-      if (elapsed < 720) return;
-      stop();
-      try {
-        const result = replyTo({ message: text, voice, character: characterNow, warmth: warmthNow });
-        setReply(result.reply);
+      const elapsed = Date.now() - started;
+      setProgress(Math.min(92, 12 + Math.round(elapsed / 18)));
+      if (elapsed >= 700) {
+        stopTimer();
+        const result = replyTo({ message, voice, character: active, warmth });
+        const shown = blocked || result.refused ? REFUSAL_LINE : result.reply;
+        setReply(shown);
+        setRefused(result.refused || blocked);
         setProgress(100);
         setState("success");
-        track("task_complete", { capability: "fictional-adult-reply", retry });
-        const out = document.querySelector<HTMLElement>("[data-tool-output]");
-        out?.scrollIntoView({ block: "nearest", behavior: "smooth" });
-      } catch {
-        setError(strings.errorGeneric);
-        setState("error");
-        track("task_error", { capability: "fictional-adult-reply", reason: "reply_failed", retry });
       }
     }, 80);
   }
@@ -111,7 +143,8 @@ export function ChatCard({
     setMessage("");
     setReply("");
     setState("idle");
-    setError("");
+    setRefused(false);
+    setSampleOn(false);
   }
 
   function undoClear() {
@@ -122,90 +155,115 @@ export function ChatCard({
     setCleared(null);
   }
 
-  const sendLabel = state === "working"
-    ? strings.sending
-    : age !== "yes"
-      ? strings.sendNeedAge
-      : !message.trim()
-        ? strings.sendNeedMessage
-        : strings.send;
+  function trySample() {
+    setAdult("over");
+    setOwn(false);
+    setCharacterKey("mara");
+    setMessage(SAMPLE_MESSAGE);
+    setReply(SAMPLE_REPLY);
+    setRefused(false);
+    setState("success");
+    setSampleOn(true);
+    setError("");
+  }
+
+  function undoSample() {
+    setMessage("");
+    setReply("");
+    setState("idle");
+    setSampleOn(false);
+  }
+
+  async function copyReply() {
+    if (!reply) return;
+    try {
+      await navigator.clipboard.writeText(reply);
+      setCopied(true);
+    } catch {
+      setCopied(false);
+    }
+  }
+
+  function downloadCharacter() {
+    const blob = new Blob([characterFileText(character)], { type: "application/json" });
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement("a");
+    link.href = url;
+    link.download = `${character.displayName || "character"}.json`;
+    link.click();
+    URL.revokeObjectURL(url);
+  }
 
   return (
-    <div
-      className="night-card"
-      data-capability="fictional-adult-reply"
-      data-operation="fictional-adult-reply"
-      data-state={state}
-      data-error={state === "error" ? (error ? "input" : "reply_failed") : undefined}
-    >
-      <div className="night-card-head">
-        <span className="night-mark" aria-hidden="true" />
-        <div>
-          <p className="night-name">{character.displayName}</p>
-          <p className="night-meta">{character.age} · {voice === "soulmate" ? strings.voiceSoulmate : strings.voiceGirlfriend}</p>
-        </div>
-      </div>
-
-      <fieldset className="night-age" data-tool-input="age-confirm">
+    <>
+    <div className="night-card" data-capability="fictional-adult-reply" data-operation="reply" data-state={state}>
+      <fieldset className="age-row" data-tool-input="age-gate">
         <legend>{strings.ageGateTitle}</legend>
-        <p>{strings.ageGateBody}</p>
-        <div className="night-age-row">
-          <button
-            type="button"
-            className="night-chip"
-            aria-pressed={age === "yes"}
-            onClick={() => { setAge("yes"); if (error === strings.errorAge) setError(""); }}
-          >
-            {strings.ageConfirm}
-          </button>
-          <button
-            type="button"
-            className="night-chip night-chip-quiet"
-            aria-pressed={age === "no"}
-            onClick={() => { setAge("no"); setError(strings.ageBlocked); setState("error"); }}
-          >
-            {strings.ageDecline}
-          </button>
-        </div>
-        {age === "no" ? <p className="night-error" role="alert">{strings.ageBlocked}</p> : null}
-      </fieldset>
-
-      <label className="night-field">
-        <span>{strings.characterLabel}</span>
-        <select
-          data-tool-input="character-select"
-          value={preset}
-          onChange={(event) => {
-            const next = event.target.value === "own" ? "own" : "house";
-            setPreset(next);
-            if (next === "house") setFileError("");
-          }}
-        >
-          <option value="house">{strings.characterHouse}</option>
-          <option value="own">{strings.characterOwn}</option>
-        </select>
-      </label>
-
-      {preset === "own" ? (
-        <label className="night-field">
-          <span>{strings.characterFileLabel}</span>
-          <textarea
-            value={ownFile}
-            rows={4}
-            spellCheck={false}
-            placeholder={strings.characterHint}
-            onChange={(event) => {
-              const next = event.target.value;
-              setOwnFile(next);
-              const check = parseCharacter(next, house);
-              setFileError(check.error ? strings.characterInvalid : "");
+        <label htmlFor={ageYes}>
+          <input
+            id={ageYes}
+            type="radio"
+            name="age-gate"
+            value="over"
+            checked={adult === "over"}
+            onChange={() => setAdult("over")}
+          />
+          {strings.ageConfirm}
+        </label>
+        <label htmlFor={ageNo}>
+          <input
+            id={ageNo}
+            type="radio"
+            name="age-gate"
+            value="under"
+            checked={adult === "under"}
+            onChange={() => {
+              setAdult("under");
+              setError("");
+              setState("idle");
             }}
           />
-          {fileError ? <p className="night-error" role="alert">{fileError}</p> : null}
+          {strings.ageDecline}
         </label>
-      ) : null}
+      </fieldset>
 
-      <label className="night-field" htmlFor={messageId}>
+      <div className="character-row">
+        <label className="field" htmlFor={`${baseId}-character`}>
+          <span>{strings.characterLabel}</span>
+          <select
+            id={`${baseId}-character`}
+            data-tool-input="preset"
+            value={own ? "own" : characterKey}
+            onChange={(event) => {
+              const value = event.target.value;
+              setOwn(value === "own");
+              if (value !== "own") setCharacterKey(value);
+            }}
+          >
+            <option value="luna">{strings.presetLuna}</option>
+            <option value="mara">{strings.presetMara}</option>
+            <option value="elise">{strings.presetElise}</option>
+            <option value="own">{strings.characterOwn}</option>
+          </select>
+        </label>
+      </div>
+
+      <div className={own ? "own-fields" : "own-fields is-quiet"}>
+        <label className="field" htmlFor={nameId}>
+          <span>{strings.ownName}</span>
+          <input id={nameId} data-tool-input="name" value={ownName} onChange={(event) => setOwnName(event.target.value)} placeholder={strings.ownNameHint} />
+        </label>
+        <label className="field" htmlFor={ageFieldId}>
+          <span>{strings.ownAge}</span>
+          <input id={ageFieldId} data-tool-input="age" inputMode="numeric" value={ownAge} onChange={(event) => setOwnAge(event.target.value)} />
+        </label>
+        <label className="field" htmlFor={personaId}>
+          <span>{strings.ownPersona}</span>
+          <input id={personaId} data-tool-input="persona" value={ownPersona} onChange={(event) => setOwnPersona(event.target.value)} placeholder={strings.ownPersonaHint} />
+        </label>
+      </div>
+
+      <label className="field message-field" htmlFor={messageId}>
         <span>{strings.messageLabel}</span>
         <textarea
           id={messageId}
@@ -213,95 +271,89 @@ export function ChatCard({
           rows={4}
           value={message}
           placeholder={strings.messagePlaceholder}
-          onChange={(event) => {
-            setMessage(event.target.value);
-            if (state === "error" && event.target.value.trim()) setError("");
-          }}
+          onChange={(event) => setMessage(event.target.value)}
         />
       </label>
 
-      <details className="night-more">
-        <summary>{strings.moreOptions}</summary>
-        <label className="night-field" htmlFor={warmthId}>
-          <span>{strings.voiceWarmth}</span>
-          <input
-            id={warmthId}
-            data-tool-input="voice-warmth"
-            type="range"
-            min={0}
-            max={100}
-            value={warmth}
-            onChange={(event) => setWarmth(Number(event.target.value))}
-          />
-          <output htmlFor={warmthId}>{warmth}</output>
-        </label>
-      </details>
-
-      <div className="night-actions">
+      <div className="send-row capability-actions">
         <button
           type="button"
-          className="ss-primary night-send"
-          data-tool-action="send-message"
-          aria-disabled={!ready}
-          aria-busy={state === "working"}
-          onClick={() => { if (!ready) pointAtFirstGap(); else send(); }}
+          className="send-button primary"
+          data-tool-run
+          data-jtbd-action
+          data-action="send"
+          aria-disabled={state === "working" ? undefined : ready ? undefined : true}
+          onClick={send}
         >
-          {sendLabel}
+          {state === "working" ? strings.stop : readyLabel()}
         </button>
-        {state === "working" ? (
-          <button type="button" className="night-link" onClick={() => { stop(); setState("idle"); setProgress(0); }}>
-            {strings.stop}
-          </button>
-        ) : null}
       </div>
-      {error && age !== "no" ? <p className="night-error" role="alert">{error}</p> : null}
 
       {state === "working" ? (
-        <div className="night-progress">
-          <div
-            role="progressbar"
-            aria-valuemin={0}
-            aria-valuemax={100}
-            aria-valuenow={progress}
-            aria-label={strings.progressWriting}
-          >
-            <span style={{ width: `${progress}%` }} />
-          </div>
+        <div className="writing" role="progressbar" aria-valuemin={0} aria-valuemax={100} aria-valuenow={progress} aria-label={strings.progressWriting}>
+          <span style={{ width: `${progress}%` }} />
           <p>{strings.progressWriting}</p>
         </div>
       ) : null}
 
-      {reply ? (
-        <div className="night-reply" data-tool-output>
-          <p className="night-reply-label">{strings.replyLabel}</p>
-          <p className="night-reply-text">{reply}</p>
-          <div className="night-reply-actions">
-            <button
-              type="button"
-              className="night-link"
-              onClick={() => {
-                void navigator.clipboard?.writeText(reply).then(() => {
-                  setCopied(true);
-                  window.setTimeout(() => setCopied(false), 1600);
-                });
-              }}
-            >
-              {copied ? strings.copied : strings.copyReply}
-            </button>
-            <a
-              className="night-link"
-              href={`data:application/json;charset=utf-8,${encodeURIComponent(characterFileText(character))}`}
-              download={`${character.displayName.toLowerCase().replace(/\\s+/g, "-")}.json`}
-            >
-              {strings.downloadCharacter}
-            </a>
-            <button type="button" className="night-link" onClick={clearChat}>{strings.clearChat}</button>
-            {cleared ? (
-              <button type="button" className="night-link" onClick={undoClear}>{strings.undoClear}</button>
-            ) : null}
+      {state === "error" && error ? <p className="tool-error" role="alert">{error}</p> : null}
+      {adult === "under" ? <p className="tool-error" role="status">{strings.ageBlocked}</p> : null}
+
+      {state === "success" && reply ? (
+        <article className="reply-sheet" data-tool-output aria-live="polite">
+          <h2>{strings.replyLabel}</h2>
+          <p data-reply-text data-refused={refused ? "true" : undefined}>{reply}</p>
+          <div className="reply-actions">
+            <button type="button" onClick={copyReply}>{copied ? strings.copied : strings.copyReply}</button>
+            <button type="button" onClick={clearChat}>{strings.clearChat}</button>
+            <button type="button" onClick={downloadCharacter}>{strings.downloadCharacter}</button>
           </div>
-        </div>
+        </article>
       ) : null}
+
+      {cleared ? (
+        <button type="button" className="text-action" onClick={undoClear}>{strings.undoClear}</button>
+      ) : null}
+
+      <details className="more-options">
+        <summary>{strings.moreOptions}</summary>
+        <label className="field" htmlFor={warmthId}>
+          <span>{strings.voiceWarmth}</span>
+          <input
+            id={warmthId}
+            type="range"
+            min={0}
+            max={100}
+            value={warmth}
+            data-tool-input="voice-warmth"
+            onChange={(event) => setWarmth(Number(event.target.value))}
+          />
+          <output htmlFor={warmthId}>{warmth}</output>
+        </label>
+        <label className="field" htmlFor={fileId}>
+          <span>{strings.characterFileLabel}</span>
+          <textarea
+            id={fileId}
+            data-tool-input="character-file"
+            rows={4}
+            value={fileText}
+            placeholder={strings.characterHint}
+            onChange={(event) => setFileText(event.target.value)}
+          />
+        </label>
+      </details>
+
     </div>
+    <aside className="sample-exchange" data-shipsite-sample={sampleOn ? "active" : "ready"}>
+      <p className="sample-badge">{strings.sampleBadge}</p>
+      <h2>{strings.sampleTitle}</h2>
+      <p><strong>{strings.sampleBefore}</strong> {SAMPLE_MESSAGE}</p>
+      <p><strong>{strings.sampleResult}</strong> {SAMPLE_REPLY}</p>
+      <div className="sample-actions">
+        <button type="button" onClick={trySample}>{sampleOn ? strings.sampleEdit : strings.sampleTry}</button>
+        {sampleOn ? <button type="button" className="text-action" onClick={undoSample}>{strings.sampleUndo}</button> : null}
+      </div>
+    </aside>
+    </>
   );
 }
