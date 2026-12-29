@@ -1085,5 +1085,9 @@
       "google_sign_in",
       "payment_platform"
     ]
+  },
+  "analyticsTags": {
+    "ga4": "G-C6FKPYF8K6",
+    "gtm": "GTM-5GPSJBZC"
   }
 }

@@ -255,10 +255,16 @@ export default {
         console.warn(`csp-route-unmapped:${routeKey} — withholding script-src (fail-open)`);
       }
     }
-    const policy = headers.get("Content-Security-Policy") ?? "";
-    if (/(^|;)\s*(connect-src|script-src|default-src)\s/i.test(policy) && (headers.get("Content-Type") ?? "").toLowerCase().includes("text/html")) {
+    // Production pages always name the analytics hosts, even when no other
+    // directive restricts scripts: the owner's tags (GA4, GTM, Clarity,
+    // Cloudflare, Plausible) load from those hosts and report to them.
+    if (!preview && (headers.get("Content-Type") ?? "").toLowerCase().includes("text/html")) {
+      const policy = headers.get("Content-Security-Policy") ?? "";
       const manifest = await loadCspManifest(env, request.url);
-      headers.set("Content-Security-Policy", withMeasurementHosts(policy, Array.isArray(manifest?.hosts) ? manifest.hosts : []));
+      const base = /(^|;)\s*(connect-src|script-src|default-src)\s/i.test(policy)
+        ? policy
+        : `${policy}; script-src 'self'; connect-src 'self'`;
+      headers.set("Content-Security-Policy", withMeasurementHosts(base, Array.isArray(manifest?.hosts) ? manifest.hosts : []));
     }
     const status = permanentRedirectStatus(response.status);
     return new Response(response.body, { status, statusText: status === response.status ? response.statusText : "Permanent Redirect", headers });
