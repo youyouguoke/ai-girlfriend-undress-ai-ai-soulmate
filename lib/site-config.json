@@ -1088,6 +1088,11 @@
   },
   "analyticsTags": {
     "ga4": "G-C6FKPYF8K6",
-    "gtm": "GTM-5GPSJBZC"
+    "gtm": "GTM-5GPSJBZC",
+    "clarity": "100kx7iw5rn",
+    "plausible": {
+      "domain": "myaisoulmate.app",
+      "src": "https://plausible.shipsolo.io/js/script.js"
+    }
   }
 }

@@ -52,7 +52,7 @@ export function AnalyticsTags() {
     }
 
     const gtm = tags.gtm;
-    if (typeof gtm === "string" && gtm && !document.querySelector(`script[src="https://www.googletagmanager.com/gtm.js?id=${gtm}"]`)) {
+    if (typeof gtm === "string" && gtm && !document.querySelector(`script[src*="gtm.js?id=${gtm}"]`)) {
       const win = window as unknown as { dataLayer?: unknown[] };
       win.dataLayer = win.dataLayer || [];
       win.dataLayer.push({ "gtm.start": Date.now(), event: "gtm.js" });

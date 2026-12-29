@@ -142,8 +142,14 @@ export type SiteConfig = {
   description: string;
   brandName: string;
   domain: string;
-  /** Owner measurement tags, read once in the document head. Empty until the owner adds a provider. */
-  analyticsTags?: { provider: string; id: string }[];
+  /** Owner measurement tags. The production loader reads this object and appends each configured vendor. */
+  analyticsTags?: {
+    ga4?: string;
+    gtm?: string;
+    clarity?: string;
+    cloudflare?: string;
+    plausible?: { domain?: string; src?: string };
+  };
   language: string;
   /** Secondary languages under `/{code}/`; absent or [] renders the exact
    * single-language site with no alternate markup at all. */
