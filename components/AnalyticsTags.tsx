@@ -28,6 +28,8 @@ function appendScript(src: string, attributes?: Record<string, string>): void {
  */
 export function AnalyticsTags() {
   useEffect(() => {
+    // Shipsite compiles the production site with NEXT_PUBLIC_BUILD_ENV=production.
+    // Anything else, including every preview and a local build, loads nothing.
     if (process.env.NEXT_PUBLIC_BUILD_ENV !== "production") return;
     const tags = (siteConfig as { analyticsTags?: AnalyticsTagsConfig }).analyticsTags;
     if (!tags) return;

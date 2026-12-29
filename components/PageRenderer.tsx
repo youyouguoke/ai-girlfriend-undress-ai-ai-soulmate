@@ -1,5 +1,5 @@
 import type { Route, SiteConfig, SiteLocale } from "../lib/site-config";
-import { absoluteSiteUrl, hreflangAlternates, isPreviewDeployment, localeNav, localeNavGroups, localeNavMore, normalizeRoutePath, ogLocaleFor } from "../lib/site-config";
+import { absoluteSiteUrl, hreflangAlternates, isPreviewDeployment, localeNav, localeNavGroups, localeNavMore, measurementEnvironment, normalizeRoutePath, ogLocaleFor } from "../lib/site-config";
 import type { PageContent } from "../lib/content";
 import { recipeStyles } from "./native/recipe-styles";
 import { staticAssetHref } from "../lib/static-assets";
@@ -400,6 +400,7 @@ export function PageRenderer({ route, content, config, locale }: { route: Route;
             without self-hosting. display=swap already rides in each URL. */}
         {fontLinks.map((href) => <link key={`preload-${href}`} rel="preload" as="style" href={href} />)}
         {fontLinks.map((href) => <link key={href} rel="stylesheet" href={href} />)}
+        <meta name="x-shipsite-environment" content={measurementEnvironment()} />
         <meta property="og:site_name" content={config.brandName} />
         <meta property="og:title" content={pageTitle} />
         <meta property="og:description" content={pageDescription} />

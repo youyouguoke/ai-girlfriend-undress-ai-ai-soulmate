@@ -254,6 +254,12 @@ export function isPreviewDeployment(): boolean {
   return process.env.NEXT_PUBLIC_BUILD_ENV !== "production";
 }
 
+/** The environment the page meta reports. Production is the workflow's
+ *  NEXT_PUBLIC_BUILD_ENV=production compile, not a contract-domain heuristic. */
+export function measurementEnvironment(): "production" | "preview" {
+  return process.env.NEXT_PUBLIC_BUILD_ENV === "production" ? "production" : "preview";
+}
+
 export function absoluteSiteUrl(path: string): string {
   let pathname = path || "/";
   try {
