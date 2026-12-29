@@ -38,7 +38,7 @@ const yearly = [
     price: "$6.67",
     period: "a month",
     detail: "Save 33%. Billed $79.99 a year.",
-    benefit: "400 cloud replies each UTC month.",
+    benefit: "Same 400 monthly replies as monthly Plus.",
   },
   {
     id: "studio-yearly",
@@ -46,7 +46,7 @@ const yearly = [
     price: "$13.33",
     period: "a month",
     detail: "Billed $159.99 a year.",
-    benefit: "1200 cloud replies each UTC month.",
+    benefit: "Same 1200 monthly replies as monthly Studio.",
   },
 ];
 
@@ -97,9 +97,6 @@ export function PricingPage({ content, config }: NativeRouteProps) {
             {section.body ? <p>{renderCopy(section.body, section.id)}</p> : null}
             {section.table ? (
               <div className="ss-scroll">
-                <p>
-                  Checked <time dateTime={section.table.lastCheckedAt}>{section.table.lastCheckedAt}</time>
-                </p>
                 <table>
                   <caption>{section.table.caption}</caption>
                   <thead>

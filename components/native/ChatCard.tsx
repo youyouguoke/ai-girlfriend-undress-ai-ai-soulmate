@@ -36,7 +36,7 @@ export function ChatCard({ strings, mode }: { strings: UiStrings; mode: Mode }) 
   const ageFieldId = `${baseId}-age-field`;
   const personaId = `${baseId}-persona`;
 
-  const [adult, setAdult] = useState<"over" | "under" | "">("over");
+  const [adult, setAdult] = useState<"over" | "under" | "">("");
   const [characterKey, setCharacterKey] = useState(voice === "soulmate" ? "elise" : "luna");
   const [own, setOwn] = useState(false);
   const [ownName, setOwnName] = useState("");
@@ -51,6 +51,7 @@ export function ChatCard({ strings, mode }: { strings: UiStrings; mode: Mode }) 
   const [error, setError] = useState("");
   const [progress, setProgress] = useState(0);
   const [copied, setCopied] = useState(false);
+  const [moreOpen, setMoreOpen] = useState(false);
   const [cleared, setCleared] = useState<{ message: string; reply: string } | null>(null);
   const [sampleOn, setSampleOn] = useState(false);
   const timer = useRef<number | null>(null);
@@ -197,35 +198,31 @@ export function ChatCard({ strings, mode }: { strings: UiStrings; mode: Mode }) 
   return (
     <>
     <div className="night-card" data-capability="fictional-adult-reply" data-operation="reply" data-state={state}>
-      <fieldset className="age-row" data-tool-input="age-gate">
-        <legend>{strings.ageGateTitle}</legend>
-        <label htmlFor={ageYes}>
-          <input
-            id={ageYes}
-            type="radio"
-            name="age-gate"
-            value="over"
-            checked={adult === "over"}
-            onChange={() => setAdult("over")}
-          />
-          {strings.ageConfirm}
-        </label>
-        <label htmlFor={ageNo}>
-          <input
-            id={ageNo}
-            type="radio"
-            name="age-gate"
-            value="under"
-            checked={adult === "under"}
-            onChange={() => {
-              setAdult("under");
-              setError("");
-              setState("idle");
-            }}
-          />
-          {strings.ageDecline}
-        </label>
-      </fieldset>
+      <details className="quiet-fold">
+        <summary>{strings.moreOptions}</summary>
+        <div className="quiet-row">
+          <label className="text-action" htmlFor={`${baseId}-age`}>
+            <span>{strings.ageGateTitle}</span>
+            <select
+              id={`${baseId}-age`}
+              className="text-action"
+              data-tool-input="age-gate"
+              value={adult}
+              onChange={(event) => {
+                const value = event.target.value;
+                if (value === "over" || value === "under") setAdult(value);
+                else setAdult("");
+                if (value !== "under") setError("");
+                if (value === "under") setState("idle");
+              }}
+            >
+              <option value="">{strings.ageGateTitle}</option>
+              <option value="over">{strings.ageConfirm}</option>
+              <option value="under">{strings.ageDecline}</option>
+            </select>
+          </label>
+        </div>
+      </details>
 
       <div className="character-row">
         <label className="field" htmlFor={`${baseId}-character`}>
@@ -276,16 +273,17 @@ export function ChatCard({ strings, mode }: { strings: UiStrings; mode: Mode }) 
       </label>
 
       <div className="send-row capability-actions">
+        {!ready && state !== "working" ? <p className="send-hint">{strings.sendNeedMessage}</p> : null}
         <button
           type="button"
           className="send-button primary"
           data-tool-run
           data-jtbd-action
           data-action="send"
-          aria-disabled={state === "working" ? undefined : ready ? undefined : true}
+          hidden={!ready && state !== "working"}
           onClick={send}
         >
-          {state === "working" ? strings.stop : readyLabel()}
+          {state === "working" ? strings.stop : strings.send}
         </button>
       </div>
 
@@ -315,8 +313,9 @@ export function ChatCard({ strings, mode }: { strings: UiStrings; mode: Mode }) 
         <button type="button" className="text-action" onClick={undoClear}>{strings.undoClear}</button>
       ) : null}
 
-      <details className="more-options">
+      <details className="quiet-fold">
         <summary>{strings.moreOptions}</summary>
+      <div className="more-options">
         <label className="field" htmlFor={warmthId}>
           <span>{strings.voiceWarmth}</span>
           <input
@@ -341,6 +340,7 @@ export function ChatCard({ strings, mode }: { strings: UiStrings; mode: Mode }) 
             onChange={(event) => setFileText(event.target.value)}
           />
         </label>
+      </div>
       </details>
 
     </div>
